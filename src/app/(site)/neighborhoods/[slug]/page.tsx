@@ -90,7 +90,7 @@ export default async function NeighborhoodPage({
           ["Think twice if", details.thinkTwice],
         ] as [string, string][])
       : []),
-    ["Airport", airportLine(n)],
+    ["Airports", airportLine(n)],
     ["Nearest hospital", nearestHospital(n)],
   ];
 
@@ -205,24 +205,6 @@ export default async function NeighborhoodPage({
         </div>
       </section>
 
-      {/* Highlights + trade offs */}
-      <section className="mt-12 grid gap-10 border-t border-sand pt-12 lg:grid-cols-2">
-        <div>
-          <p className="eyebrow text-gold">What people love</p>
-          <ul className="mt-4 flex flex-col divide-y divide-sand">
-            {n.highlights.map((h) => (
-              <li key={h} className="py-3 font-georgia text-[20px] text-navy">
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="eyebrow text-gold">The honest trade offs</p>
-          <p className="mt-4 text-navy/80">{n.tradeoffs}</p>
-        </div>
-      </section>
-
       {/* Scorecard */}
       <section className="mt-12 border-t border-sand pt-12">
         <p className="eyebrow text-gold">The scorecard</p>
@@ -257,6 +239,24 @@ export default async function NeighborhoodPage({
           and flood zones, insurance and school assignment for any specific
           address.
         </p>
+      </section>
+
+      {/* Highlights + trade offs */}
+      <section className="mt-12 grid gap-10 border-t border-sand pt-12 lg:grid-cols-2">
+        <div>
+          <p className="eyebrow text-gold">What people love</p>
+          <ul className="mt-4 flex flex-col divide-y divide-sand">
+            {n.highlights.map((h) => (
+              <li key={h} className="py-3 font-georgia text-[20px] text-navy">
+                {h}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow text-gold">The honest trade offs</p>
+          <p className="mt-4 text-navy/80">{n.tradeoffs}</p>
+        </div>
       </section>
 
       {/* Homes for sale here, from the live feed */}

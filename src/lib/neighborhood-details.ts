@@ -349,6 +349,7 @@ const HOSPITALS: { name: string; lat: number; lng: number }[] = [
 ];
 
 const SAN = { lat: 32.7338, lng: -117.1933 };
+const CLD = { lat: 33.1283, lng: -117.28 };
 
 function miles(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   const r = 3958.8;
@@ -371,5 +372,10 @@ export function nearestHospital(n: Neighborhood) {
 }
 
 export function airportLine(n: Neighborhood) {
-  return `San Diego International (SAN), ${aboutMiles(miles(n, SAN))} away`;
+  const san = { label: "San Diego International (SAN)", d: miles(n, SAN) };
+  const cld = { label: "McClellan Palomar (CLD) in Carlsbad", d: miles(n, CLD) };
+  return [san, cld]
+    .sort((a, b) => a.d - b.d)
+    .map((x) => `${x.label}, ${aboutMiles(x.d)} away`)
+    .join(". ");
 }
