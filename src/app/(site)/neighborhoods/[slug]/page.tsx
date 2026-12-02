@@ -18,14 +18,16 @@ import {
 } from "@/lib/neighborhoods";
 import { JsonLd, breadcrumbLd } from "@/lib/site";
 import {
-  airportLine,
+  airports,
   detailsFor,
   feesFor,
   nearestHospital,
+  toBullets,
+  tradeoffBullets,
   weatherFor,
 } from "@/lib/neighborhood-details";
 import { buildFaq, faqLd } from "@/lib/neighborhood-faq";
-import { MEDIAN_PERIOD, MEDIAN_SOURCE, medianSentence, saleMedians, shortPrice } from "@/lib/sale-medians";
+import { MEDIAN_PERIOD, MEDIAN_SOURCE, saleMedians, shortPrice } from "@/lib/sale-medians";
 
 export function generateStaticParams() {
   return NEIGHBORHOODS.map((n) => ({ slug: n.slug }));
@@ -47,11 +49,93 @@ export async function generateMetadata({
   };
 }
 
+const SCORE_WORDS = ["Not really", "Some", "Good", "Great"];
+
+const ICON_PATHS: Record<string, React.ReactNode> = {
+  home: (
+    <>
+      <path d="M3 11l9-7 9 7" />
+      <path d="M5 10v10h14V10" />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </>
+  ),
+  alert: (
+    <>
+      <path d="M12 3l9.5 17h-19z" />
+      <path d="M12 10v4M12 17v.5" />
+    </>
+  ),
+  check: <path d="M4 12l5 5L20 6" />,
+  minus: <path d="M5 12h14" />,
+};
+
+function Icon({ name, className = "" }: { name: string; className?: string }) {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {ICON_PATHS[name]}
+    </svg>
+  );
+}
+
+function DetailCard({ icon, title, children }: { icon: string; title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-5 rounded-2xl border border-sand p-7 [&>*+*]:border-t [&>*+*]:border-sand/70 [&>*+*]:pt-5">
+      <div className="flex items-center gap-3 !border-t-0 !pt-0">
+        <Icon name={icon} className="text-blue" />
+        <h3 className="text-lg font-semibold text-navy">{title}</h3>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function DetailItem({ label, note, children }: { label: string; note?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="font-semibold text-navy">{label}</p>
+      <p className="mt-1 leading-relaxed text-navy/75">{children}</p>
+      {note && <p className="mt-1.5 text-sm text-navy/55">{note}</p>}
+    </div>
+  );
+}
+
+function BigNumber({ label, value, note }: { label: string; value: string; note?: string }) {
+  return (
+    <div>
+      <p className="eyebrow text-navy/50">{label}</p>
+      <p className="mt-1 font-georgia text-[30px] leading-tight text-navy">{value}</p>
+      {note && <p className="mt-1 text-sm text-navy/60">{note}</p>}
+    </div>
+  );
+}
+
 function Score({ value }: { value: number }) {
   return (
     <div className="flex gap-1" aria-label={`${value} out of 3`}>
       {[1, 2, 3].map((i) => (
-        <span key={i} className={`h-2 w-8 ${i <= value ? "bg-blue" : "bg-sand"}`} />
+        <span key={i} className={`h-2 w-7 rounded-full ${i <= value ? "bg-blue" : "bg-sand"}`} />
       ))}
     </div>
   );
@@ -73,25 +157,15 @@ export default async function NeighborhoodPage({
   const details = detailsFor(n.slug);
   const medians = saleMedians(n.slug);
   const faq = buildFaq(n, details);
-  const detailRows: [string, string][] = [
-    [
-      "Home prices",
-      medians
-        ? medianSentence(n.name, medians)
-        : `A typical house runs ${PRICE_TIERS[n.priceTier].charAt(0).toLowerCase()}${PRICE_TIERS[n.priceTier].slice(1)}. A rough range, not a median.`,
-    ],
-    ...(details
-      ? ([
-          ["Schools", `${details.schools} Schools are assigned by address, so confirm with the district before you buy.`],
-          ["Getting around", details.gettingAround],
-          ["HOA and taxes", feesFor(details)],
-          ["Weather", weatherFor(n, details)],
-          ["Heads up", details.headsUp],
-          ["Think twice if", details.thinkTwice],
-        ] as [string, string][])
-      : []),
-    ["Airports", airportLine(n)],
-    ["Nearest hospital", nearestHospital(n)],
+  const places = [...airports(n), nearestHospital(n)];
+  const headsUp = details ? toBullets(details.headsUp) : [];
+  const tradeoffs = tradeoffBullets(n);
+  const sectionLinks = [
+    ["about", "About"],
+    ["scorecard", "Scorecard"],
+    ["details", "The details"],
+    ["love", "What people love"],
+    ["questions", "Questions"],
   ];
 
   return (
@@ -185,13 +259,29 @@ export default async function NeighborhoodPage({
         )}
       </section>
 
+      {/* Jump links */}
+      <nav
+        aria-label="On this page"
+        className="sticky top-[79px] lg:top-[98px] z-40 -mx-12 mt-12 flex gap-2 overflow-x-auto border-b border-sand bg-white/95 px-12 py-3 backdrop-blur max-[600px]:-mx-6 max-[600px]:px-6"
+      >
+        {sectionLinks.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className="shrink-0 rounded-full border border-sand px-4 py-2.5 text-sm font-medium text-navy transition-colors hover:border-blue hover:text-blue"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+
       {/* About */}
-      <section className="mt-16 border-t border-sand pt-12">
+      <section id="about" className="mt-12 scroll-mt-[150px] lg:scroll-mt-[170px]">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-12">
           <div className="lg:w-[40%]">
             <p className="eyebrow text-gold">About {n.name}</p>
           </div>
-          <div className="flex max-w-2xl flex-col gap-4 text-navy/80 lg:flex-1">
+          <div className="flex max-w-2xl flex-col gap-4 text-lg leading-relaxed text-navy/80 lg:flex-1">
             {n.about.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -206,56 +296,143 @@ export default async function NeighborhoodPage({
       </section>
 
       {/* Scorecard */}
-      <section className="mt-12 border-t border-sand pt-12">
-        <p className="eyebrow text-gold">The scorecard</p>
-        <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-4 sm:grid-cols-2">
+      <section id="scorecard" className="mt-12 scroll-mt-[150px] lg:scroll-mt-[170px] border-t border-sand pt-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow text-gold">The scorecard</p>
+            <h2 className="mt-2 font-display text-3xl font-normal text-navy">
+              How {n.name} stacks up
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-navy/60">
+            My read of each place on a 0 to 3 scale. It describes the place,
+            not the people who live there.
+          </p>
+        </div>
+        <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
           {TRAIT_LABELS.map(({ key, label }) => (
-            <div key={key} className="flex items-center justify-between gap-4 border-b border-sand pb-3">
-              <span className="text-sm text-navy">{label}</span>
+            <div key={key} className="flex items-center gap-4 rounded-xl border border-sand px-5 py-4">
+              <span className="flex-1 font-medium text-navy">{label}</span>
               <Score value={n.traits[key]} />
+              <span
+                className={`w-20 text-right text-sm font-semibold ${
+                  n.traits[key] >= 2 ? "text-blue" : "text-navy/60"
+                }`}
+              >
+                {SCORE_WORDS[n.traits[key]]}
+              </span>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-xs text-navy/50">
-          My read of each place on a 0 to 3 scale. It describes the place, not
-          the people who live there.
-        </p>
       </section>
 
       {/* The details */}
-      <section id="details" className="mt-12 scroll-mt-24 border-t border-sand pt-12">
+      <section id="details" className="mt-12 scroll-mt-[150px] lg:scroll-mt-[170px] border-t border-sand pt-12">
         <p className="eyebrow text-gold">The details</p>
-        <dl className="mt-6 divide-y divide-sand border-y border-sand">
-          {detailRows.map(([label, value]) => (
-            <div key={label} className="grid gap-1 py-4 sm:grid-cols-[220px_1fr] sm:gap-8">
-              <dt className="eyebrow pt-0.5 text-navy/50">{label}</dt>
-              <dd className="text-navy/80">{value}</dd>
+        <h2 className="mt-2 font-display text-3xl font-normal text-navy">
+          What it&apos;s like to live here
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {/* Cost */}
+          <DetailCard icon="home" title="Cost">
+            {medians ? (
+              <div className="flex flex-wrap gap-x-10 gap-y-4">
+                {medians.house && (
+                  <BigNumber label="House median" value={shortPrice(medians.house.median)} note={`${medians.house.sales} sales`} />
+                )}
+                {medians.condo && (
+                  <BigNumber label="Condo median" value={shortPrice(medians.condo.median)} note={`${medians.condo.sales} sales`} />
+                )}
+                <p className="w-full text-sm text-navy/60">
+                  Closed sales, {MEDIAN_PERIOD}. Source: {MEDIAN_SOURCE}.
+                </p>
+              </div>
+            ) : (
+              <BigNumber label="Typical house" value={PRICE_TIERS[n.priceTier]} note="A rough range, not a median." />
+            )}
+            {details && <DetailItem label="HOA and taxes">{feesFor(details)}</DetailItem>}
+          </DetailCard>
+
+          {/* Daily life */}
+          {details && (
+            <DetailCard icon="sun" title="Daily life">
+              <DetailItem label="Schools" note="Assigned by address. Confirm with the district before you buy.">
+                {details.schools}
+              </DetailItem>
+              <DetailItem label="Getting around">{details.gettingAround}</DetailItem>
+              <DetailItem label="Weather">{weatherFor(n, details)}</DetailItem>
+            </DetailCard>
+          )}
+
+          {/* Nearby */}
+          <DetailCard icon="pin" title="Nearby">
+            {places.map((p) => (
+              <div key={p.name} className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-semibold text-navy">{p.name}</p>
+                  <p className="text-sm text-navy/60">{p.note}</p>
+                </div>
+                <span className="shrink-0 rounded-full bg-blue/10 px-3 py-1.5 text-sm font-semibold text-blue">
+                  {p.miles} mi
+                </span>
+              </div>
+            ))}
+            <p className="text-sm text-navy/60">Straight line distances. Drive times run longer.</p>
+          </DetailCard>
+
+          {/* Before you buy */}
+          {details && (
+            <div className="flex flex-col gap-5 rounded-2xl bg-cream-deep p-7 md:col-span-2 xl:col-span-3">
+              <div className="flex items-center gap-3">
+                <Icon name="alert" className="text-navy" />
+                <h3 className="text-lg font-semibold text-navy">Before you buy</h3>
+              </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                <ul className="flex flex-col gap-3 text-navy/80">
+                  {headsUp.map((h) => (
+                    <li key={h} className="flex gap-3">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" aria-hidden="true" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+                <div className="border-t border-sand pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+                  <p className="eyebrow text-navy/50">Think twice if</p>
+                  <p className="mt-2 text-lg font-medium text-navy">{details.thinkTwice}</p>
+                </div>
+              </div>
+              <p className="text-sm text-navy/60">
+                Check fire and flood zones, insurance and school assignment for
+                any specific address.
+              </p>
             </div>
-          ))}
-        </dl>
-        <p className="mt-4 text-xs text-navy/50">
-          {medians && MEDIAN_SOURCE ? `Prices: ${MEDIAN_SOURCE}, ${MEDIAN_PERIOD}. ` : ""}
-          Distances are straight line, so drive times run longer. Check fire
-          and flood zones, insurance and school assignment for any specific
-          address.
-        </p>
+          )}
+        </div>
       </section>
 
-      {/* Highlights + trade offs */}
-      <section className="mt-12 grid gap-10 border-t border-sand pt-12 lg:grid-cols-2">
-        <div>
+      {/* What people love + trade offs */}
+      <section id="love" className="mt-12 grid scroll-mt-[150px] lg:scroll-mt-[170px] gap-5 border-t border-sand pt-12 lg:grid-cols-2">
+        <div className="rounded-2xl border border-sand p-7">
           <p className="eyebrow text-gold">What people love</p>
-          <ul className="mt-4 flex flex-col divide-y divide-sand">
+          <ul className="mt-4 flex flex-col gap-3">
             {n.highlights.map((h) => (
-              <li key={h} className="py-3 font-georgia text-[20px] text-navy">
+              <li key={h} className="flex items-center gap-3 font-georgia text-[20px] text-navy">
+                <Icon name="check" className="shrink-0 text-blue" />
                 {h}
               </li>
             ))}
           </ul>
         </div>
-        <div>
-          <p className="eyebrow text-gold">The honest trade offs</p>
-          <p className="mt-4 text-navy/80">{n.tradeoffs}</p>
+        <div className="rounded-2xl border border-sand p-7">
+          <p className="eyebrow text-navy/50">The honest trade offs</p>
+          <ul className="mt-4 flex flex-col gap-3 text-lg text-navy/80">
+            {tradeoffs.map((t) => (
+              <li key={t} className="flex items-center gap-3">
+                <Icon name="minus" className="shrink-0 text-navy/50" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -334,7 +511,7 @@ export default async function NeighborhoodPage({
       )}
 
       {/* Common questions */}
-      <section className="mt-12 border-t border-sand pt-12">
+      <section id="questions" className="mt-12 scroll-mt-[150px] lg:scroll-mt-[170px] border-t border-sand pt-12">
         <p className="eyebrow text-gold">Common questions</p>
         <h2 className="mt-2 font-display text-3xl font-normal text-navy">
           Living in {n.name}

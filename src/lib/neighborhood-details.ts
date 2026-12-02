@@ -18,6 +18,22 @@ export type NeighborhoodDetails = {
   weather?: string; // falls back to the region's weather
 };
 
+// Hand written trade off bullets where splitting the sentence reads badly.
+const TRADEOFF_BULLETS: Record<string, string[]> = {
+  oceanside: ["A long drive to downtown San Diego", "The feel changes block to block, so the street matters"],
+  "del-mar": ["Among the most expensive places in the county", "Very limited inventory", "Busy summers"],
+  "carmel-valley": ["Suburban and car dependent", "HOAs and Mello Roos taxes are common, so check those costs"],
+  "4s-ranch": ["Car dependent", "Far from the beach", "HOA and Mello Roos costs are common"],
+  "pacific-beach": ["Busy and loud near Garnet and the beach, especially on summer weekends", "Parking is tough"],
+  "point-loma": ["Older housing stock", "Only one or two roads in and out of the peninsula"],
+  eastlake: ["Far from the beach and downtown", "Mello Roos and HOA costs are common"],
+  "rancho-bernardo": ["Car dependent and far from the beach", "Some neighborhoods are older and quiet"],
+};
+
+export function tradeoffBullets(n: Neighborhood): string[] {
+  return TRADEOFF_BULLETS[n.slug] ?? toBullets(n.tradeoffs);
+}
+
 export const REGION_WEATHER: Record<Region, string> = {
   "Coastal North County":
     "Mild all year. Expect gray mornings in May and June, and the warmest, clearest days in September and October.",
@@ -361,21 +377,39 @@ function miles(a: { lat: number; lng: number }, b: { lat: number; lng: number })
   return 2 * r * Math.asin(Math.sqrt(h));
 }
 
-function aboutMiles(m: number) {
-  if (m < 1.5) return "about 1 mile";
-  return `about ${Math.round(m)} miles`;
+function roundMiles(m: number) {
+  return Math.max(1, Math.round(m));
 }
 
-export function nearestHospital(n: Neighborhood) {
+export type Place = { name: string; note: string; miles: number };
+
+/** Both airports, nearest first. */
+export function airports(n: Neighborhood): Place[] {
+  return [
+    { name: "San Diego International (SAN)", note: "Main airport", miles: roundMiles(miles(n, SAN)) },
+    { name: "McClellan Palomar (CLD)", note: "Airport in Carlsbad", miles: roundMiles(miles(n, CLD)) },
+  ].sort((a, b) => a.miles - b.miles);
+}
+
+export function nearestHospital(n: Neighborhood): Place {
   const best = HOSPITALS.map((h) => ({ ...h, d: miles(n, h) })).sort((a, b) => a.d - b.d)[0];
-  return `${best.name}, ${aboutMiles(best.d)} away`;
+  return { name: best.name, note: "Nearest hospital", miles: roundMiles(best.d) };
 }
 
-export function airportLine(n: Neighborhood) {
-  const san = { label: "San Diego International (SAN)", d: miles(n, SAN) };
-  const cld = { label: "McClellan Palomar (CLD) in Carlsbad", d: miles(n, CLD) };
-  return [san, cld]
-    .sort((a, b) => a.d - b.d)
-    .map((x) => `${x.label}, ${aboutMiles(x.d)} away`)
-    .join(". ");
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/**
+ * Turns a short paragraph into scannable bullets: one per sentence, and a
+ * single sentence that's a plain list ("A, B, and C.") becomes one per item.
+ */
+export function toBullets(text: string): string[] {
+  const sentences = text
+    .split(/(?<=\.)\s+/)
+    .map((x) => x.trim().replace(/\.$/, ""))
+    .filter(Boolean);
+  if (sentences.length > 1) return sentences;
+  const one = sentences[0] ?? "";
+  const parts = one.split(/,\s*(?:and\s+)?|\s+and\s+(?=[^,]*$)/).map((x) => x.trim()).filter(Boolean);
+  const listy = parts.length >= 3 && parts.every((x) => x.split(" ").length <= 8);
+  return listy ? parts.map(cap) : [one];
 }
