@@ -15,7 +15,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "oceanside": { src: "https://images.unsplash.com/photo-1681156996604-692741e8f305", by: "Spencer Bergen", user: "spencerbergen", id: "FOxzWrGpauQ" },
   "carlsbad": { src: "https://images.unsplash.com/photo-1632074480971-19241d4d422b", by: "Samantha Jean", user: "samanthadeestudio", id: "7QyFeYIOQAo" },
   "leucadia": { src: "https://images.unsplash.com/photo-1628049898108-5ad8214cb342", by: "Carlos Bastias", user: "bastiascarlos", id: "a-UWalAxRwM", placeholder: true },
-  "encinitas": { src: "https://images.unsplash.com/photo-1665017668361-5f1d4169cbe6", by: "Unseen Beaches", user: "unseenbeaches", id: "FDdoex63m1Q" },
+  "encinitas": { src: "https://images.unsplash.com/photo-1545331352-89806a66ccb2", by: "Steve Iverson", user: "bwana914", id: "5z_8cqwPSCI" },
   "cardiff": { src: "https://images.unsplash.com/photo-1625757215857-b14986476b38", by: "Katie Bush", user: "katiebush", id: "EYMK4L3q_88", placeholder: true },
   "solana-beach": { src: "https://images.unsplash.com/photo-1566836981997-7c3f148133b3", by: "Maddie Metzger", user: "mmetz711", id: "jGx-IF2wrpY" },
   "la-jolla": { src: "https://images.unsplash.com/photo-1615856530122-bfac378b313b", by: "Alexia Laiter", user: "alaiterg", id: "NQqM9xQgcn8" },

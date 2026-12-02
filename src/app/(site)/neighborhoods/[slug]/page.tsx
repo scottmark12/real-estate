@@ -27,6 +27,7 @@ import {
   weatherFor,
 } from "@/lib/neighborhood-details";
 import { buildFaq, faqLd } from "@/lib/neighborhood-faq";
+import { quickStats } from "@/lib/neighborhood-stats";
 import { MEDIAN_PERIOD, MEDIAN_SOURCE, saleMedians, shortPrice } from "@/lib/sale-medians";
 
 export function generateStaticParams() {
@@ -160,13 +161,16 @@ export default async function NeighborhoodPage({
   const places = [...airports(n), nearestHospital(n)];
   const headsUp = details ? toBullets(details.headsUp) : [];
   const tradeoffs = tradeoffBullets(n);
+  const stats = quickStats(n);
+  const hasHomes = Boolean(homes && homes.listings.length > 0);
   const sectionLinks = [
-    ["about", "About"],
+    ["about", "Overview"],
     ["scorecard", "Scorecard"],
     ["details", "The details"],
+    ["homes", "Homes for sale"],
     ["love", "What people love"],
     ["questions", "Questions"],
-  ];
+  ].filter(([id]) => id !== "homes" || hasHomes);
 
   return (
     <div className="mx-auto max-w-[1500px] px-12 pb-20 max-[600px]:px-6 max-[600px]:pb-12">
@@ -177,12 +181,12 @@ export default async function NeighborhoodPage({
           { name: n.name, path: `/neighborhoods/${n.slug}` },
         ])}
       />
-      {/* Photo hero */}
-      <section className="relative -mx-12 overflow-hidden max-[600px]:-mx-6">
-        <div className="relative aspect-[4/3] w-full sm:aspect-[21/9]">
+      {/* Cover: photo with the name and the at-a-glance facts on it */}
+      <section className="relative -mx-12 overflow-hidden bg-navy max-[600px]:-mx-6">
+        <div className="relative min-h-[640px] w-full sm:min-h-[680px]">
           {photo && (
             <Image
-              src={photoUrl(photo, 2000)}
+              src={photoUrl(photo, 2400)}
               alt={n.name}
               fill
               preload
@@ -190,24 +194,43 @@ export default async function NeighborhoodPage({
               className="object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
-          <div className="absolute inset-x-0 bottom-0 px-12 pb-10 max-[600px]:px-6 max-[600px]:pb-6">
-            <p className="text-sm text-white/70">
-              <Link href="/neighborhoods" className="hover:text-white">
-                Neighborhoods
-              </Link>{" "}
-              / {n.region}
-            </p>
-            <h1 className="mt-2 font-georgia text-[48px] font-normal leading-[1.02] text-white max-[600px]:text-[38px] sm:text-[72px]">
-              {n.name}
-            </h1>
-            <p className="mt-3 max-w-xl text-lg leading-snug text-white/90 max-[600px]:text-base">
-              {n.tagline}
-            </p>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/25 to-black/80" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-7 px-14 pb-8 text-white max-[600px]:gap-5 max-[600px]:px-6 max-[600px]:pb-6">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <p className="eyebrow text-white/85">
+                  <Link href="/neighborhoods" className="hover:text-white">
+                    Neighborhoods
+                  </Link>{" "}
+                  / {n.region}
+                </p>
+                <h1 className="mt-2 font-display text-[64px] font-normal leading-[0.95] sm:text-[96px] lg:text-[120px]">
+                  {n.name}
+                </h1>
+                <p className="mt-4 font-georgia text-lg italic leading-snug text-white/95 sm:text-[22px]">
+                  {n.tagline}
+                </p>
+              </div>
+              <Link
+                href={homesHref}
+                className="rounded-full bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-white/90"
+              >
+                See homes for sale
+              </Link>
+            </div>
+            <dl className="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-white/45 pt-5 sm:grid-cols-3 lg:grid-cols-6">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="eyebrow text-[11px] text-white/80">{s.label}</dt>
+                  <dd className="mt-1.5 font-display text-[22px] leading-tight sm:text-2xl">{s.value}</dd>
+                  <dd className="mt-1 text-[13px] text-white/80">{s.note}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
         {credit && (
-          <p className="px-12 pt-2 text-right text-[11px] text-navy/40 max-[600px]:px-6">
+          <p className="bg-white px-12 pt-2 text-right text-[11px] text-navy/40 max-[600px]:px-6">
             Photo by{" "}
             <a href={credit.href} target="_blank" rel="noreferrer" className="underline">
               {credit.name}
@@ -220,55 +243,16 @@ export default async function NeighborhoodPage({
         )}
       </section>
 
-      {/* Quick facts */}
-      <section className="mt-10 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
-        <p className="eyebrow text-navy/50">{n.tags.join(" · ")}</p>
-        {medians ? (
-          <div className="flex gap-10 border-t-2 border-navy pt-3 sm:min-w-[260px]">
-            {medians.house && (
-              <div>
-                <p className="eyebrow text-navy/50">House median</p>
-                <p className="mt-1 font-georgia text-[26px] leading-tight text-navy">
-                  {shortPrice(medians.house.median)}
-                </p>
-              </div>
-            )}
-            {medians.condo && (
-              <div>
-                <p className="eyebrow text-navy/50">Condo median</p>
-                <p className="mt-1 font-georgia text-[26px] leading-tight text-navy">
-                  {shortPrice(medians.condo.median)}
-                </p>
-              </div>
-            )}
-            <p className="self-end text-xs text-navy/50">
-              Closed sales, {MEDIAN_PERIOD}.{" "}
-              <a href="#details" className="underline">
-                Source
-              </a>
-            </p>
-          </div>
-        ) : (
-          <div className="border-t-2 border-navy pt-3 sm:min-w-[260px]">
-            <p className="eyebrow text-navy/50">Typical house</p>
-            <p className="mt-1 font-georgia text-[26px] leading-tight text-navy">
-              {PRICE_TIERS[n.priceTier]}
-            </p>
-            <p className="mt-1 text-xs text-navy/50">A rough range, not a median.</p>
-          </div>
-        )}
-      </section>
-
       {/* Jump links */}
       <nav
         aria-label="On this page"
-        className="sticky top-[79px] lg:top-[98px] z-40 -mx-12 mt-12 flex gap-2 overflow-x-auto border-b border-sand bg-white/95 px-12 py-3 backdrop-blur max-[600px]:-mx-6 max-[600px]:px-6"
+        className="sticky top-[79px] z-40 -mx-12 mt-6 flex gap-7 overflow-x-auto border-b border-sand bg-white/95 px-14 backdrop-blur max-[600px]:-mx-6 max-[600px]:gap-5 max-[600px]:px-6 lg:top-[98px]"
       >
         {sectionLinks.map(([id, label]) => (
           <a
             key={id}
             href={`#${id}`}
-            className="shrink-0 rounded-full border border-sand px-4 py-2.5 text-sm font-medium text-navy transition-colors hover:border-blue hover:text-blue"
+            className="shrink-0 border-b-2 border-transparent py-4 text-[15px] font-medium text-navy/65 transition-colors hover:border-blue hover:text-navy"
           >
             {label}
           </a>
@@ -438,7 +422,7 @@ export default async function NeighborhoodPage({
 
       {/* Homes for sale here, from the live feed */}
       {homes && homes.listings.length > 0 && (
-        <section className="mt-12 border-t border-sand pt-12">
+        <section id="homes" className="mt-12 scroll-mt-[150px] border-t border-sand pt-12 lg:scroll-mt-[170px]">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow text-gold">For Sale Now</p>
