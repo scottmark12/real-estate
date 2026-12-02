@@ -181,9 +181,11 @@ export default async function NeighborhoodPage({
           { name: n.name, path: `/neighborhoods/${n.slug}` },
         ])}
       />
-      {/* Cover: photo with the name and the at-a-glance facts on it */}
-      <section className="relative -mx-12 overflow-hidden bg-navy max-[600px]:-mx-6">
-        <div className="relative min-h-[640px] w-full sm:min-h-[680px]">
+      {/* Cover: photo with the name on it. On desktop the at-a-glance facts
+          sit along the bottom of the photo; on phones they move below it so
+          the photo stays visible and the facts are easy to read. */}
+      <section className="relative -mx-12 max-[600px]:-mx-6">
+        <div className="relative h-[440px] w-full overflow-hidden bg-navy sm:h-auto sm:min-h-[680px]">
           {photo && (
             <Image
               src={photoUrl(photo, 2400)}
@@ -194,35 +196,35 @@ export default async function NeighborhoodPage({
               className="object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/25 to-black/80" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-7 px-14 pb-8 text-white max-[600px]:gap-5 max-[600px]:px-6 max-[600px]:pb-6">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/75 sm:from-black/10 sm:via-black/25 sm:to-black/80" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-7 px-6 pb-6 text-white sm:px-14 sm:pb-8">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <p className="eyebrow text-white/85">
+                <p className="eyebrow text-[11px] text-white/85 sm:text-xs">
                   <Link href="/neighborhoods" className="hover:text-white">
                     Neighborhoods
                   </Link>{" "}
                   / {n.region}
                 </p>
-                <h1 className="mt-2 font-display text-[64px] font-normal leading-[0.95] sm:text-[96px] lg:text-[120px]">
+                <h1 className="mt-2 font-display text-[52px] font-normal leading-[0.95] sm:text-[96px] lg:text-[120px]">
                   {n.name}
                 </h1>
-                <p className="mt-4 font-georgia text-lg italic leading-snug text-white/95 sm:text-[22px]">
+                <p className="mt-3 font-georgia text-base italic leading-snug text-white/95 sm:mt-4 sm:text-[22px]">
                   {n.tagline}
                 </p>
               </div>
               <Link
                 href={homesHref}
-                className="rounded-full bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-white/90"
+                className="hidden rounded-full bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-white/90 sm:inline-block"
               >
                 See homes for sale
               </Link>
             </div>
-            <dl className="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-white/45 pt-5 sm:grid-cols-3 lg:grid-cols-6">
+            <dl className="hidden grid-cols-3 gap-x-5 gap-y-4 border-t border-white/45 pt-5 sm:grid lg:grid-cols-6">
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="eyebrow text-[11px] text-white/80">{s.label}</dt>
-                  <dd className="mt-1.5 font-display text-[22px] leading-tight sm:text-2xl">{s.value}</dd>
+                  <dd className="mt-1.5 font-display text-2xl leading-tight">{s.value}</dd>
                   <dd className="mt-1 text-[13px] text-white/80">{s.note}</dd>
                 </div>
               ))}
@@ -230,7 +232,7 @@ export default async function NeighborhoodPage({
           </div>
         </div>
         {credit && (
-          <p className="bg-white px-12 pt-2 text-right text-[11px] text-navy/40 max-[600px]:px-6">
+          <p className="px-6 pt-2 text-right text-[11px] text-navy/40 sm:px-12">
             Photo by{" "}
             <a href={credit.href} target="_blank" rel="noreferrer" className="underline">
               {credit.name}
@@ -241,6 +243,28 @@ export default async function NeighborhoodPage({
             </a>
           </p>
         )}
+
+        {/* Phones: facts below the photo */}
+        <div className="px-6 pt-4 sm:hidden">
+          <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-sand">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`px-4 py-3.5 ${i % 2 === 1 ? "border-l border-sand" : ""} ${i >= 2 ? "border-t border-sand" : ""}`}
+              >
+                <dt className="eyebrow text-[10px] text-navy/55">{s.label}</dt>
+                <dd className="mt-1 font-display text-[19px] leading-tight text-navy">{s.value}</dd>
+                <dd className="mt-0.5 text-xs text-navy/60">{s.note}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link
+            href={homesHref}
+            className="mt-4 block rounded-full bg-navy px-6 py-3.5 text-center text-[15px] font-semibold text-white"
+          >
+            See homes for sale
+          </Link>
+        </div>
       </section>
 
       {/* Jump links */}
