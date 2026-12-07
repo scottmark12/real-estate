@@ -12,12 +12,12 @@ export type NeighborhoodPhoto = {
 };
 
 export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
-  "oceanside": { src: "https://images.unsplash.com/photo-1681156996604-692741e8f305", by: "Spencer Bergen", user: "spencerbergen", id: "FOxzWrGpauQ" },
-  "carlsbad": { src: "https://images.unsplash.com/photo-1632074480971-19241d4d422b", by: "Samantha Jean", user: "samanthadeestudio", id: "7QyFeYIOQAo" },
+  "oceanside": { src: "/images/neighborhoods/oceanside.jpg", by: "Mark Scott", user: "", id: "" },
+  "carlsbad": { src: "/images/neighborhoods/carlsbad.jpg", by: "Mark Scott", user: "", id: "" },
   "leucadia": { src: "/images/neighborhoods/leucadia.jpg", by: "Mark Scott", user: "", id: "" },
   "encinitas": { src: "/images/neighborhoods/encinitas.jpg", by: "Mark Scott", user: "", id: "" },
   "cardiff": { src: "/images/neighborhoods/cardiff.jpg", by: "Mark Scott", user: "", id: "" },
-  "solana-beach": { src: "https://images.unsplash.com/photo-1566836981997-7c3f148133b3", by: "Maddie Metzger", user: "mmetz711", id: "jGx-IF2wrpY" },
+  "solana-beach": { src: "/images/neighborhoods/solana-beach.jpg", by: "Mark Scott", user: "", id: "" },
   "la-jolla": { src: "https://images.unsplash.com/photo-1615856530122-bfac378b313b", by: "Alexia Laiter", user: "alaiterg", id: "NQqM9xQgcn8" },
   "pacific-beach": { src: "https://images.unsplash.com/photo-1611459711466-5926ba1a3d43", by: "KC Welch", user: "kcwelch330", id: "gJ0rhpCs3Zs" },
   "mission-beach": { src: "https://images.unsplash.com/photo-1630375604571-4e370942fa65", by: "Sean Mullowney", user: "sean_mullowney", id: "3BgUBmDKwiI" },
@@ -30,7 +30,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "imperial-beach": { src: "https://images.unsplash.com/photo-1645217923596-f4d31dd0f548", by: "Trevor Gerzen", user: "tgerz", id: "ZLbQjFrR4MM" },
   "escondido": { src: "https://images.unsplash.com/photo-1635814081683-addf0706c795", by: "Jimmy Hu", user: "woomantsing", id: "qJa5dHPbcPM" },
   "julian": { src: "https://images.unsplash.com/photo-1585248991867-541c4a76cedb", by: "Aubrey Odom", user: "octoberroses", id: "ukTcfBSGxHo" },
-  "del-mar": { src: "https://images.unsplash.com/photo-1647670545038-84090e69c79b", by: "KC Welch", user: "kcwelch330", id: "sIncdE6Z7Zs", placeholder: true },
+  "del-mar": { src: "/images/neighborhoods/del-mar.jpg", by: "Mark Scott", user: "", id: "" },
   "carmel-valley": { src: "https://images.unsplash.com/photo-1647670545038-84090e69c79b", by: "KC Welch", user: "kcwelch330", id: "sIncdE6Z7Zs", placeholder: true },
   "south-park": { src: "/images/neighborhoods/south-park.jpg", by: "Mark Scott", user: "", id: "" },
   "kensington": { src: "https://images.unsplash.com/photo-1707078515416-d86759251d21", by: "Caroline Ross", user: "caroline_ross", id: "--bULIJx9ec", placeholder: true },
