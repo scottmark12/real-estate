@@ -609,7 +609,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     lat: 33.0545,
     lng: -117.2269,
     name: "Olivenhain",
-    region: "Coastal North County",
+    region: "Inland North County",
     priceTier: 4,
     tagline: "Horse trails and big lots in the hills of Encinitas, ten minutes from the beach.",
     about: [
