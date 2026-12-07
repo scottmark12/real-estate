@@ -36,11 +36,11 @@ export default function NeighborhoodsPage() {
         <div className="absolute inset-0 overflow-hidden">
         <Image
           src="/images/neighborhoods-hero.jpg"
-          alt="Downtown San Diego from Balboa Park, with a plane coming in to land"
+          alt="Downtown San Diego skyline from Balboa Park"
           fill
           preload
           sizes="100vw"
-          className="object-cover object-[40%_50%]"
+          className="object-cover object-[50%_50%]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/50" />
         </div>
