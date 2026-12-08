@@ -106,7 +106,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     name: "Oceanside",
     region: "Coastal North County",
     priceTier: 1,
-    tagline: "A real beach city with a pier, a harbor and a downtown that keeps getting better.",
+    tagline: "Some of the best surf breaks in the US, plus a pier, a harbor and a downtown that's on the rise.",
     about: [
       "Oceanside is the northernmost beach city in the county, with a long pier, a busy harbor and wide sandy beaches. Downtown has filled in with new restaurants, breweries and hotels in the last few years.",
       "It has more range in housing than most of the coast, from condos near the water to single family neighborhoods inland, which makes it one of the more approachable ways to live near the ocean in North County.",
@@ -123,7 +123,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     name: "Carlsbad",
     region: "Coastal North County",
     priceTier: 3,
-    tagline: "A polished coastal city with a walkable village, lagoons and plenty of room inland.",
+    tagline: "Moves at its own pace. Stroll the Village to the sand, or spread out inland around the lagoons and golf.",
     about: [
       "Carlsbad Village sits right by the beach, with shops, restaurants and the train station a short walk from the sand. Inland, master planned neighborhoods like La Costa and Aviara spread out around golf courses, lagoons and trails.",
       "It's also a real job center, with a lot of North County's tech and life science employers close by.",
@@ -140,7 +140,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     name: "Leucadia",
     region: "Coastal North County",
     priceTier: 3,
-    tagline: "Old school beach town along the 101, with eucalyptus trees and quiet surf breaks.",
+    tagline: "Eucalyptus shade, coffee shops and mellow surf, all strung along the funkiest stretch of the 101.",
     about: [
       "Leucadia is the north end of Encinitas, strung along Highway 101 under a canopy of eucalyptus. The vibe is laid back: small beach cottages, coffee shops, surf breaks like Beacon's and Grandview, and a lot of people on bikes.",
       "Streets west of the 101 put you a short walk from the bluffs and beach stairs.",
@@ -157,7 +157,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     name: "Encinitas",
     region: "Coastal North County",
     priceTier: 3,
-    tagline: "Small town on the coast with Moonlight Beach, Swami's and a downtown you can walk.",
+    tagline: "The lively heart of North County, minutes from Moonlight Beach and the famous break at Swami's.",
     about: [
       "Downtown Encinitas runs along the 101 with restaurants, coffee, bars and the La Paloma Theatre, a few blocks from Moonlight Beach. Swami's, one of the best known surf breaks in California, is just south.",
       "It feels like a small town where you run into people, with big city amenities and the airport within reach.",
@@ -174,7 +174,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     name: "Cardiff by the Sea",
     region: "Coastal North County",
     priceTier: 4,
-    tagline: "A tight knit beach village with a long state beach and some of the best views on the coast.",
+    tagline: "Small and close knit. A few good restaurants, a local market and great surf right across the road.",
     about: [
       "Cardiff sits between Encinitas and Solana Beach, with a small cluster of shops and restaurants and Cardiff State Beach running along the 101. Neighborhoods climb the hills behind it, many with ocean views.",
       "It's quieter than downtown Encinitas, with a strong neighborhood feel and the San Elijo Lagoon right next door.",
@@ -191,7 +191,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     name: "Solana Beach",
     region: "Coastal North County",
     priceTier: 4,
-    tagline: "A small, walkable beach city with a design district and its own train station.",
+    tagline: "Design shops on Cedros, Fletcher Cove at the end of the street and a train station right in town.",
     about: [
       "Solana Beach packs a lot into a small footprint: Cedros Avenue's design shops and restaurants, Fletcher Cove, and a Coaster and Amtrak station in the middle of town.",
       "Much of the housing near the water is condos and townhomes, with single family neighborhoods on the east side.",
@@ -208,7 +208,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     name: "Del Mar",
     region: "Coastal North County",
     priceTier: 4,
-    tagline: "A tiny, upscale village by the sea, home to the racetrack and the fairgrounds.",
+    tagline: "Home of the racetrack, a beloved dog beach and some of the rarest beachfront homes on the coast.",
     about: [
       "Del Mar is a small beach city with a walkable village, dog friendly beaches and Torrey Pines State Reserve just south. The Del Mar Fairgrounds and racetrack bring big summer crowds.",
       "It's close to Sorrento Valley and UTC, which makes it one of the easier coastal commutes to the big job centers.",
