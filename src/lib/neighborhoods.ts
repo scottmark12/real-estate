@@ -248,8 +248,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     about: [
       "Carmel Valley is a planned community in the City of San Diego, with newer homes, lots of parks and One Paseo for shopping and dining. Torrey Pines and the Del Mar beaches are a short drive.",
       "It's one of the closest places to live for the Sorrento Valley and UTC job centers.",
+      "Weekends here mean a hike at Torrey Pines State Reserve or out through Los Peñasquitos Canyon, games at Carmel Valley Community Park, and errands and dinner at One Paseo or Del Mar Highlands Town Center. The Del Mar Fairgrounds is a few minutes west.",
     ],
-    highlights: ["One Paseo", "Lots of neighborhood parks", "Quick drive to Del Mar beaches"],
+    highlights: ["One Paseo and Del Mar Highlands", "Torrey Pines Reserve and the Del Mar beaches", "Los Peñasquitos Canyon trails", "Torrey Pines High and Canyon Crest Academy"],
     tradeoffs: "Suburban and car dependent, and HOAs and Mello Roos taxes are common, so check those costs.",
     tags: ["Suburban", "Parks", "Close to tech jobs"],
     traits: t(1, 1, 2, 3, 0, 2, 2, 1, 2, 3, 0),

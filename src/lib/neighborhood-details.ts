@@ -115,7 +115,7 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
   // Inland North County
   "carmel-valley": {
     schools: "Del Mar Union and Solana Beach School District for elementary, then San Dieguito Union (Carmel Valley and Pacific Trails Middle, Torrey Pines High, Canyon Crest Academy).",
-    gettingAround: "A car for most things. One Paseo and the Del Mar Highlands center are walkable from nearby homes, and the 5 and 56 are close.",
+    gettingAround: "A car for most things. One Paseo and Del Mar Highlands are walkable from nearby homes, and the 5 and 56 are close. Without traffic it's about 10 to 15 minutes to Sorrento Valley and UTC, 10 to the Del Mar beaches, and 25 to downtown or the airport.",
     fees: MELLO_ROOS,
     headsUp: "Much of the housing is newer and similar in style. Some canyon edge homes sit in high fire hazard zones.",
     thinkTwice: "You want an older, character neighborhood or no Mello-Roos.",
