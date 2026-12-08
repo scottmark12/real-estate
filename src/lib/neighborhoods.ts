@@ -157,7 +157,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     name: "Encinitas",
     region: "Coastal North County",
     priceTier: 3,
-    tagline: "The lively heart of North County, minutes from Moonlight Beach and the famous break at Swami's.",
+    tagline: "Some of the prettiest coastline anywhere, with a lively downtown minutes from Moonlight Beach and Swami's.",
     about: [
       "Downtown Encinitas runs along the 101 with restaurants, coffee, bars and the La Paloma Theatre, a few blocks from Moonlight Beach. Swami's, one of the best known surf breaks in California, is just south.",
       "It feels like a small town where you run into people, with big city amenities and the airport within reach.",
