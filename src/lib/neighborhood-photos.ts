@@ -28,7 +28,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "hillcrest": { src: "https://images.unsplash.com/photo-1574731947907-b6cb422cbbbd", by: "Taylor Rooney", user: "rooney", id: "4LbH5G4RZ4Q" },
   "coronado": { src: "https://images.unsplash.com/photo-1671683886944-6478e6c84cbc", by: "Ana Lanza", user: "anitalanza", id: "aroQQ_iz0Jg" },
   "imperial-beach": { src: "https://images.unsplash.com/photo-1645217923596-f4d31dd0f548", by: "Trevor Gerzen", user: "tgerz", id: "ZLbQjFrR4MM" },
-  "escondido": { src: "https://images.unsplash.com/photo-1635814081683-addf0706c795", by: "Jimmy Hu", user: "woomantsing", id: "qJa5dHPbcPM" },
+  "escondido": { src: "/images/neighborhoods/escondido.jpg", by: "Mark Scott", user: "", id: "" },
   "julian": { src: "https://images.unsplash.com/photo-1585248991867-541c4a76cedb", by: "Aubrey Odom", user: "octoberroses", id: "ukTcfBSGxHo" },
   "del-mar": { src: "/images/neighborhoods/del-mar.jpg", by: "Mark Scott", user: "", id: "" },
   "carmel-valley": { src: "https://images.unsplash.com/photo-1647670545038-84090e69c79b", by: "KC Welch", user: "kcwelch330", id: "sIncdE6Z7Zs", placeholder: true },
@@ -46,13 +46,13 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "la-mesa": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "fallbrook": { src: "https://images.unsplash.com/photo-1670022291994-7a3a57f7bc6f", by: "Remy K", user: "remy_kreuz", id: "JEfv2vCnNTg", placeholder: true },
   "valley-center": { src: "https://images.unsplash.com/photo-1670022291994-7a3a57f7bc6f", by: "Remy K", user: "remy_kreuz", id: "JEfv2vCnNTg", placeholder: true },
-  "san-marcos": { src: "https://images.unsplash.com/photo-1738775764076-952d8a3a65fa", by: "Carolina Ramirez", user: "carolina_25", id: "89jby4tbLpI", placeholder: true },
-  "vista": { src: "https://images.unsplash.com/photo-1738775764076-952d8a3a65fa", by: "Carolina Ramirez", user: "carolina_25", id: "89jby4tbLpI", placeholder: true },
+  "san-marcos": { src: "/images/neighborhoods/san-marcos.jpg", by: "Mark Scott", user: "", id: "" },
+  "vista": { src: "/images/neighborhoods/vista.jpg", by: "Mark Scott", user: "", id: "" },
   "4s-ranch": { src: "https://images.unsplash.com/photo-1738775764076-952d8a3a65fa", by: "Carolina Ramirez", user: "carolina_25", id: "89jby4tbLpI", placeholder: true },
-  "rancho-bernardo": { src: "https://images.unsplash.com/photo-1738775764076-952d8a3a65fa", by: "Carolina Ramirez", user: "carolina_25", id: "89jby4tbLpI", placeholder: true },
+  "rancho-bernardo": { src: "/images/neighborhoods/rancho-bernardo.jpg", by: "Mark Scott", user: "", id: "" },
   "poway": { src: "https://images.unsplash.com/photo-1738775764076-952d8a3a65fa", by: "Carolina Ramirez", user: "carolina_25", id: "89jby4tbLpI", placeholder: true },
   "rancho-santa-fe": { src: "https://images.unsplash.com/photo-1738775764076-952d8a3a65fa", by: "Carolina Ramirez", user: "carolina_25", id: "89jby4tbLpI", placeholder: true },
-  "olivenhain": { src: "https://images.unsplash.com/photo-1738775764076-952d8a3a65fa", by: "Carolina Ramirez", user: "carolina_25", id: "89jby4tbLpI", placeholder: true },
+  "olivenhain": { src: "/images/neighborhoods/olivenhain.jpg", by: "Mark Scott", user: "", id: "" },
 };
 
 export function photoUrl(p: NeighborhoodPhoto, width = 1200) {
