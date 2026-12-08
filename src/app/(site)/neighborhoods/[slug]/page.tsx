@@ -293,6 +293,12 @@ export default async function NeighborhoodPage({
             {n.about.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+            {n.trend && (
+              <div className="mt-2 rounded-2xl bg-sand/40 p-6">
+                <p className="eyebrow text-gold">Where it&apos;s headed</p>
+                <p className="mt-3">{n.trend}</p>
+              </div>
+            )}
             {n.markTake && (
               <blockquote className="mt-2 border-l-2 border-blue pl-4 font-georgia text-lg text-navy">
                 {n.markTake}
