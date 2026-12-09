@@ -352,6 +352,56 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
     headsUp: "Much of the community sits in very high fire hazard zones, and the 2003 Cedar Fire burned hundreds of homes here. Get insurance quotes early. Some areas hear jets from Miramar.",
     thinkTwice: "You want to be near the beach or want nightlife.",
   },
+  // Added Dec 9 2026: central San Diego and the rest of the South Bay
+  "mission-valley": {
+    schools: "San Diego Unified. Schools are assigned by address, and the district also offers school choice and magnet programs, so confirm with the district.",
+    gettingAround: "The Green Line trolley runs the length of the valley to downtown and Santee, and the 8, 163, 805 and 15 all meet here. Without traffic it's about 10 minutes to downtown, the airport or Ocean Beach.",
+    fees: "Most homes are condos with monthly HOA dues, and newer buildings can be on the higher side. Ask what's included and how healthy the reserves are.",
+    headsUp: "Parts of the valley floor sit in the San Diego River flood zone, so check the flood map and insurance for any home. Game days at Snapdragon Stadium bring crowds and traffic.",
+    thinkTwice: "You want a single family house with a yard or a beach town feel.",
+  },
+  "kearny-mesa": {
+    schools: "San Diego Unified (Serra High serves much of the area). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things, with the 163, 805 and 15 close by. Without traffic it's about 15 minutes to downtown, the airport or the beach, and 10 to UTC.",
+    fees: DEFAULT_FEES,
+    headsUp: "It's mostly offices, dealers and industrial space, so check what's next door to any home. Montgomery Field sits in the middle of the area, so listen for small planes and helicopters.",
+    thinkTwice: "You want a quiet residential neighborhood or a walkable main street.",
+  },
+  tierrasanta: {
+    schools: "San Diego Unified (De Portola Middle, Serra High). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things, with the 15 and the 52 close by. Without traffic it's about 10 minutes to Mission Valley, 20 to downtown, and 25 to the beach.",
+    fees: "Many homes and townhomes are in HOAs, so ask about dues and what they cover.",
+    headsUp: "Canyon edge homes can sit in fire hazard zones, so get insurance quotes early. Parts of Tierrasanta were Camp Elliott, a WWII training area, and old ordnance has turned up in the canyons, so read the disclosures. Some areas hear helicopters from Miramar.",
+    thinkTwice: "You want to walk to restaurants or live near the beach.",
+  },
+  "mira-mesa": {
+    schools: "San Diego Unified (Wangenheim Middle, Mira Mesa High). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things, with the 15 and 805 on either side. Without traffic it's about 5 to 10 minutes to Sorrento Valley and UTC, 15 to Del Mar, and 20 to downtown.",
+    fees: DEFAULT_FEES,
+    headsUp: "MCAS Miramar is next door, so jets and helicopters are part of daily life, and some streets are louder than others. Most homes are 40 or more years old.",
+    thinkTwice: "You need quiet skies or want a beach town feel.",
+  },
+  "sorrento-valley": {
+    schools: "Torrey Hills is in Del Mar Union for kindergarten to 6th grade and San Dieguito Union for middle and high school (Torrey Pines High). Other pockets are in San Diego Unified, so confirm by address.",
+    gettingAround: "A car for most things. The Sorrento Valley Coaster station is close, and the 5 and 805 meet here. Without traffic it's about 10 minutes to the Del Mar and Torrey Pines beaches and 20 to downtown.",
+    fees: "Mello Roos taxes and HOA dues are common on the newer homes, so ask for both before you write an offer.",
+    headsUp: "The 5 and 805 merge backs up at rush hour, and homes near the business parks see weekday traffic. Canyon edge homes can sit in fire hazard zones.",
+    thinkTwice: "You want an older neighborhood with a walkable town center.",
+  },
+  "national-city": {
+    schools: "National School District for kindergarten to 6th grade, then Sweetwater Union for middle and high school. Schools are assigned by address, so confirm with the district.",
+    gettingAround: "The Blue Line trolley runs through town to downtown, and the 5 and 805 are close. Without traffic it's about 10 minutes to downtown and Coronado and 15 to the airport.",
+    fees: DEFAULT_FEES,
+    headsUp: "Homes near the freeways, the port and the industrial areas by the bay get more noise and truck traffic, so walk the street before you buy. Older homes need inspections on wiring, plumbing and foundations.",
+    thinkTwice: "You want a polished, quiet neighborhood or newer construction.",
+  },
+  "otay-ranch": {
+    schools: "Chula Vista Elementary for kindergarten to 6th grade, then Sweetwater Union for middle and high school (Olympian and Otay Ranch High). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for everything, with the 125 and 805 close by. Without traffic it's about 20 to 25 minutes to downtown and 25 to the beach.",
+    fees: "Most homes carry Mello Roos taxes and HOA dues, and together they can add several hundred dollars a month, so ask for both before you write an offer.",
+    headsUp: "Some villages are still under construction, so expect new building nearby. The eastern edge borders open space that can sit in fire hazard zones.",
+    thinkTwice: "You want to walk to the beach or live in an older neighborhood with character.",
+  },
   // Backcountry
   ramona: {
     fees: RURAL_FEES,

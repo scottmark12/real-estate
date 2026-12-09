@@ -54,6 +54,13 @@ export const NEIGHBORHOOD_FEED: Record<string, FeedArea> = {
   lakeside: CITY("Lakeside"),
   ramona: CITY("Ramona"),
   julian: CITY("Julian"),
+  "mission-valley": { zip: "92108" },
+  "kearny-mesa": { zip: "92111", q: "Kearny Mesa" },
+  tierrasanta: { zip: "92124" },
+  "mira-mesa": { zip: "92126" },
+  "sorrento-valley": { zip: "92121" },
+  "national-city": CITY("National City"),
+  "otay-ranch": { city: "Chula Vista", q: "Otay Ranch" },
 };
 
 export function buyHref(slug: string, name: string) {
