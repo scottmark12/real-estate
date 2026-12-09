@@ -41,19 +41,17 @@ export default function HomeVideoHero() {
       <div className="relative mx-auto w-full max-w-[1500px] px-6 pb-16 pt-32 sm:px-10 lg:px-12 lg:pb-24">
         <p className="eyebrow text-white/80">Mark Scott &middot; San Diego Real Estate</p>
         <h1 className="mt-4 max-w-4xl font-georgia text-[44px] font-normal leading-[1] text-white sm:text-[68px] lg:text-[88px]">
-          A designer&apos;s eye.
-          <br />
-          An investor&apos;s math.
+          Find a home you&apos;ll want to stay in.
         </h1>
         <p className="mt-6 max-w-xl text-lg text-white/85 max-[600px]:text-base">
-          Finding home is a delicate equation. I help buyers and sellers across San Diego County get it right.
+          I help buyers and sellers across San Diego look past square footage to how a home actually lives, and the community around it.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link
-            href="/buy"
+            href="/contact"
             className="rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:bg-white/85"
           >
-            Search homes
+            Talk to Mark
           </Link>
           <Link
             href="/sell?value=1"
