@@ -31,7 +31,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "escondido": { src: "/images/neighborhoods/escondido.jpg", by: "Mark Scott", user: "", id: "" },
   "julian": { src: "https://images.unsplash.com/photo-1585248991867-541c4a76cedb", by: "Aubrey Odom", user: "octoberroses", id: "ukTcfBSGxHo" },
   "del-mar": { src: "/images/neighborhoods/del-mar.jpg", by: "Mark Scott", user: "", id: "" },
-  "carmel-valley": { src: "/images/neighborhoods/carmel-valley.jpg", by: "KC Welch", user: "kcwelch330", id: "sIncdE6Z7Zs", placeholder: true }, // Unsplash photo, color graded to match Mark's shots
+  "carmel-valley": { src: "/images/neighborhoods/carmel-valley.jpg", by: "Mark Scott", user: "", id: "" }, // Unsplash photo, color graded to match Mark's shots
   "south-park": { src: "/images/neighborhoods/south-park.jpg", by: "Mark Scott", user: "", id: "" },
   "kensington": { src: "https://images.unsplash.com/photo-1707078515416-d86759251d21", by: "Caroline Ross", user: "caroline_ross", id: "--bULIJx9ec", placeholder: true },
   "mission-hills": { src: "https://images.unsplash.com/photo-1707078515416-d86759251d21", by: "Caroline Ross", user: "caroline_ross", id: "--bULIJx9ec", placeholder: true },
