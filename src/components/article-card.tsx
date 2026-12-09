@@ -10,6 +10,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   development: "Development",
   "alternative-construction": "Alternative Construction",
   "architectural-spotlight": "Architectural Spotlight",
+  "neighborhood-guides": "Neighborhood Guides",
 };
 
 export default function ArticleCard({ article }: { article: Article }) {

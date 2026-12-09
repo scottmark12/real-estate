@@ -72,7 +72,11 @@ export default async function ArticleDetailPage({
   ].slice(0, 3);
 
   const hasBlocks = article.blocks && article.blocks.length > 0;
-  const html = !hasBlocks && article.body ? await marked.parse(article.body) : "";
+  // Drafts from the review queue are stored as HTML; older articles are markdown.
+  const html = !hasBlocks && article.body
+    ? article.body.trimStart().startsWith("<") ? article.body : await marked.parse(article.body)
+    : "";
+  const faq = (article.faq ?? []).filter(([q, a]) => q && a);
 
   return (
     <>
@@ -96,6 +100,19 @@ export default async function ArticleDetailPage({
         publisher: { "@id": `${SITE_URL}/#agent` },
       }}
     />
+    {faq.length > 0 && (
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map(([q, a]) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
+        }}
+      />
+    )}
     <article className="mx-auto max-w-3xl px-6 py-16 sm:px-10">
       <Link href="/insights" className="text-sm text-navy/60 hover:text-navy">
         ← Back to Insights
@@ -108,6 +125,7 @@ export default async function ArticleDetailPage({
         {article.title}
       </h1>
       <p className="mt-3 text-sm text-navy/50">
+        {article.category === "neighborhood-guides" ? "By Mark Scott · " : ""}
         {formatDate(article.published_at)}
       </p>
 
@@ -133,6 +151,17 @@ export default async function ArticleDetailPage({
           className="article-body mt-8"
           dangerouslySetInnerHTML={{ __html: html }}
         />
+      )}
+      {faq.length > 0 && (
+        <section className="article-body mt-12 border-t border-sand pt-8">
+          <h2>Common questions</h2>
+          {faq.map(([q, a]) => (
+            <div key={q}>
+              <h3>{q}</h3>
+              <p>{a}</p>
+            </div>
+          ))}
+        </section>
       )}
     </article>
     <ArticleNextSteps related={related} />

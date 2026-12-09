@@ -6,7 +6,8 @@ export type ArticleCategory =
   | "rates"
   | "development"
   | "alternative-construction"
-  | "architectural-spotlight";
+  | "architectural-spotlight"
+  | "neighborhood-guides";
 
 export interface Listing {
   id: string;
@@ -133,6 +134,14 @@ export interface Article {
   published_at: string;
   created_at: string;
   updated_at: string;
+  // Review queue (Dec 2026): Claude drafts, Mark approves, the daily cron publishes.
+  draft_status?: "built" | "approved" | "changes" | "cut" | null;
+  publish_on?: string | null;
+  built_on?: string | null;
+  why?: string | null;
+  check_note?: string | null;
+  change_notes?: string | null;
+  faq?: [string, string][] | null;
 }
 
 export interface SiteSettingRow<T> {

@@ -106,6 +106,35 @@ body {
   font-style: italic;
   margin: 1.5em 0;
 }
+/* Ranking tables in the neighborhood guides (Dec 2026). Scrolls sideways on phones. */
+.article-body .table-wrap {
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+.article-body table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  border-top: 2px solid var(--navy);
+}
+.article-body th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 0.6em 0.75em 0.6em 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--navy) 20%, transparent);
+}
+.article-body td {
+  padding: 0.55em 0.75em 0.55em 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--navy) 10%, transparent);
+  vertical-align: top;
+}
+.article-body .note {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--navy) 60%, transparent);
+}
 
 /* Mobile typography pass (phone widths only, ~600px and below). Quiets
    the eyebrow/label scale and article prose sitewide without touching

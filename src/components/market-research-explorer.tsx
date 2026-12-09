@@ -8,6 +8,7 @@ import { CATEGORY_LABELS } from "@/components/article-card";
 import type { Article, ArticleCategory } from "@/lib/types";
 
 const CATEGORIES: ArticleCategory[] = [
+  "neighborhood-guides",
   "southern-california",
   "national",
   "rates",
@@ -316,7 +317,7 @@ export default function MarketResearchExplorer({
           >
             All
           </button>
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.filter((c) => c !== "neighborhood-guides" || articles.some((a) => a.category === c)).map((c) => (
             <button
               key={c}
               type="button"

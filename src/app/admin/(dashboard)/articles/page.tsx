@@ -5,6 +5,7 @@ import type { Article } from "@/lib/types";
 import { btnPrimary, btnSecondary, tag } from "@/components/admin/ui";
 import { deleteArticle, toggleArticleField } from "./actions";
 import { DeleteButton } from "@/components/admin/delete-button";
+import ArticleQueue, { statusTag } from "@/components/admin/article-queue";
 
 export const revalidate = 0;
 
@@ -40,6 +41,8 @@ export default async function AdminArticlesPage({ searchParams }: PageProps<"/ad
         </Link>
       </div>
 
+      {!q && <ArticleQueue articles={articles} />}
+
       <form method="get" className="mt-6 flex gap-2">
         <input
           type="search"
@@ -74,7 +77,9 @@ export default async function AdminArticlesPage({ searchParams }: PageProps<"/ad
             {articles.map((article) => (
               <tr key={article.id} className="border-b border-sand/60 last:border-0">
                 <td className="px-4 py-3 font-medium text-navy">
-                  {article.title}
+                  <Link href={`/admin/articles/${article.id}/review`} className="hover:underline">
+                    {article.title}
+                  </Link>
                 </td>
                 <td className="px-4 py-3 text-navy/70">{article.category}</td>
                 <td className="px-4 py-3 text-navy/70">
@@ -95,6 +100,7 @@ export default async function AdminArticlesPage({ searchParams }: PageProps<"/ad
                   </div>
                 </td>
                 <td className="px-4 py-3">
+                  {article.draft_status ? statusTag(article) : (
                   <form action={toggleArticleField}>
                     <input type="hidden" name="id" value={article.id} />
                     <input type="hidden" name="field" value="published" />
@@ -114,6 +120,7 @@ export default async function AdminArticlesPage({ searchParams }: PageProps<"/ad
                       {article.published ? "Published" : "Draft"}
                     </button>
                   </form>
+                  )}
                 </td>
                 <td className="px-4 py-3 text-right">
                   <div className="flex justify-end gap-4">
