@@ -45,7 +45,10 @@ def link(n, text=None):
 
 def lower_first(s):
     """Lowercase the first letter unless the first word is an acronym (HOA, OB)."""
-    return s[:1].lower() + s[1:] if s and not (len(s) > 1 and s[1].isupper()) else s
+    words = s.split()
+    proper = len(words) > 1 and words[0][:1].isupper() and words[1][:1].isupper()  # "Mira Mesa", "Montgomery Field"
+    acronym = len(s) > 1 and s[1].isupper()
+    return s if not s or proper or acronym else s[:1].lower() + s[1:]
 
 
 def price_words(tier):
@@ -83,6 +86,15 @@ NOT_THE_PLACE: set = set()  # slugs whose photo is not of the place itself
 PHOTOS_FOR_TOP = 5  # Mark (Dec 9 2026): a photo for the top 5 on each list
 
 
+# Where a photo shows one spot in the neighborhood, the caption names the spot.
+CAPTIONS = {
+    "ocean-beach": "Sunset Cliffs, at the south end of Ocean Beach",
+    "ramona": "The Cedar Creek Falls trail near Ramona",
+    "point-loma": "The Old Point Loma Lighthouse",
+    "downtown": "Downtown San Diego",
+}
+
+
 def figure(n):
     """The neighborhood's own photo, credited. Regional stand-ins are skipped, since a caption
     under a neighborhood's name would say the photo is of that place."""
@@ -96,7 +108,7 @@ def figure(n):
     else:
         credit = f"Photo: {e(n['photoBy'] or 'Mark Scott')}"
     return (f'<figure class="hood-photo"><img src="{e(src)}" alt="{e(n["name"])}" width="1200" height="675" loading="lazy">'
-            f"<figcaption>{e(n['name'])}. {credit}</figcaption></figure>")
+            f"<figcaption>{e(CAPTIONS.get(n['slug'], n['name']))}. {credit}</figcaption></figure>")
 
 
 def first_sentence(s):
@@ -224,7 +236,7 @@ ARTICLES = [
         q2='What is the most affordable neighborhood with an easy commute downtown?',
         cat="a downtown commute",
         title="The Best San Diego Neighborhoods for an Easy Commute Downtown (2026)",
-        dek="If you work downtown, these nine neighborhoods keep the drive, bus or trolley short, ranked with typical prices and the catch.",
+        dek="If you work downtown, these ten neighborhoods keep the drive, bus or trolley short, ranked with typical prices and the catch.",
         keep=lambda n: n["t"]["commuteDowntown"] >= 3 and n["slug"] != "downtown",
         order=["commuteDowntown", "urban", "beach", "-tier"],
         n=10,

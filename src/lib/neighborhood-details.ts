@@ -28,6 +28,13 @@ const TRADEOFF_BULLETS: Record<string, string[]> = {
   "point-loma": ["Older housing stock", "Only one or two roads in and out of the peninsula"],
   eastlake: ["Far from the beach and downtown", "Mello Roos and HOA costs are common"],
   "rancho-bernardo": ["Car dependent and far from the beach", "Some neighborhoods are older and quiet"],
+  "mission-valley": ["Almost everything is a condo with HOA dues", "Heavy traffic on the 8", "Parts of the valley floor sit in the river's flood zone"],
+  "kearny-mesa": ["A business district first, with few homes or quiet streets", "Noise from Montgomery Field and the freeways"],
+  tierrasanta: ["Car dependent and far from the beach", "Fire risk on canyon edges", "Parts were a WWII training ground, so read the disclosures"],
+  "mira-mesa": ["Jets from MCAS Miramar are part of life", "Heavy traffic on Mira Mesa Boulevard", "Mostly older homes, and you'll drive for most things"],
+  "sorrento-valley": ["No real town center", "The 5 and 805 merge is one of the busiest in the county", "Mello Roos and HOA fees are common"],
+  "national-city": ["Noise and truck traffic near the freeways and the bayfront industry", "The feel changes a lot block to block"],
+  "otay-ranch": ["Car dependent and far from the beach", "Mello Roos and HOA costs on most homes", "A slow commute north at rush hour"],
 };
 
 export function tradeoffBullets(n: Neighborhood): string[] {
