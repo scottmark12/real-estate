@@ -51,7 +51,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "4s-ranch": { src: "/images/neighborhoods/4s-ranch.jpg", by: "Mark Scott", user: "", id: "" },
   "rancho-bernardo": { src: "/images/neighborhoods/rancho-bernardo.jpg", by: "Mark Scott", user: "", id: "" },
   "poway": { src: "/images/neighborhoods/poway.jpg", by: "Mark Scott", user: "", id: "" },
-  "rancho-santa-fe": { src: "https://images.unsplash.com/photo-1738775764076-952d8a3a65fa", by: "Carolina Ramirez", user: "carolina_25", id: "89jby4tbLpI", placeholder: true },
+  "rancho-santa-fe": { src: "/images/neighborhoods/rancho-santa-fe.jpg", by: "Mark Scott", user: "", id: "" },
   "olivenhain": { src: "/images/neighborhoods/olivenhain.jpg", by: "Mark Scott", user: "", id: "" },
 };
 
