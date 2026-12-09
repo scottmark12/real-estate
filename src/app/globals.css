@@ -131,6 +131,26 @@ body {
   border-bottom: 1px solid color-mix(in srgb, var(--navy) 10%, transparent);
   vertical-align: top;
 }
+/* Neighborhood photo under each ranked entry. */
+.article-body .hood-photo {
+  margin: 0.75em 0 1.25em;
+}
+.article-body .hood-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--sand, #eee);
+}
+.article-body .hood-photo figcaption {
+  margin-top: 0.4em;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--navy) 55%, transparent);
+}
+.article-body .hood-photo figcaption a {
+  color: inherit;
+}
 .article-body .note {
   font-size: 0.85rem;
   color: color-mix(in srgb, var(--navy) 60%, transparent);

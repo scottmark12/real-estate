@@ -79,6 +79,26 @@ def score(n, keys):
     return tuple(out)
 
 
+# The site's generic hero, not a photo of Downtown itself.
+NOT_THE_PLACE = {"downtown"}
+
+
+def figure(n):
+    """The neighborhood's own photo, credited. Regional stand-ins are skipped, since a caption
+    under a neighborhood's name would say the photo is of that place."""
+    if not n.get("photo") or n.get("ph") or n["slug"] in NOT_THE_PLACE:
+        return ""
+    src = n["photo"].replace("w=1600", "w=1200")
+    if n.get("photoUser"):
+        ref = "utm_source=markscott&utm_medium=referral"
+        credit = (f'Photo: <a href="https://unsplash.com/@{e(n["photoUser"])}?{ref}">{e(n["photoBy"])}</a> '
+                  f'on <a href="https://unsplash.com/?{ref}">Unsplash</a>')
+    else:
+        credit = f"Photo: {e(n['photoBy'] or 'Mark Scott')}"
+    return (f'<figure class="hood-photo"><img src="{e(src)}" alt="{e(n["name"])}" width="1200" height="675" loading="lazy">'
+            f"<figcaption>{e(n['name'])}. {credit}</figcaption></figure>")
+
+
 def first_sentence(s):
     return s.split(". ")[0].rstrip(".") + "."
 
@@ -301,6 +321,8 @@ def build(a):
     for i, n in enumerate(top, 1):
         angle = a["angle"](n) if a["angle"] else ""
         p.append(f"<h2>{i}. {e(n['name'])}</h2>")
+        if figure(n):
+            p.append(figure(n))
         p.append(f"<p>{e(n['tagline'])}{' ' + e(angle) if angle else ''} The catch: {e(catch(n))}</p>")
         if not angle:  # no getting around line: list what the place is known for instead
             p.append("<ul>" + "".join(f"<li>{e(h)}</li>" for h in n["highlights"]) + "</ul>")
