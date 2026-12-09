@@ -79,8 +79,8 @@ def score(n, keys):
     return tuple(out)
 
 
-# The site's generic hero, not a photo of Downtown itself.
-NOT_THE_PLACE = {"downtown"}
+NOT_THE_PLACE: set = set()  # slugs whose photo is not of the place itself
+PHOTOS_FOR_TOP = 5  # Mark (Dec 9 2026): a photo for the top 5 on each list
 
 
 def figure(n):
@@ -321,7 +321,7 @@ def build(a):
     for i, n in enumerate(top, 1):
         angle = a["angle"](n) if a["angle"] else ""
         p.append(f"<h2>{i}. {e(n['name'])}</h2>")
-        if figure(n):
+        if i <= PHOTOS_FOR_TOP and figure(n):
             p.append(figure(n))
         p.append(f"<p>{e(n['tagline'])}{' ' + e(angle) if angle else ''} The catch: {e(catch(n))}</p>")
         if not angle:  # no getting around line: list what the place is known for instead

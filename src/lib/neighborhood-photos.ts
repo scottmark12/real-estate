@@ -21,7 +21,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "la-jolla": { src: "https://images.unsplash.com/photo-1615856530122-bfac378b313b", by: "Alexia Laiter", user: "alaiterg", id: "NQqM9xQgcn8" },
   "pacific-beach": { src: "https://images.unsplash.com/photo-1611459711466-5926ba1a3d43", by: "KC Welch", user: "kcwelch330", id: "gJ0rhpCs3Zs" },
   "mission-beach": { src: "https://images.unsplash.com/photo-1630375604571-4e370942fa65", by: "Sean Mullowney", user: "sean_mullowney", id: "3BgUBmDKwiI" },
-  "ocean-beach": { src: "/images/neighborhoods/ocean-beach.jpg", by: "Andres Garcia", user: "andrgar", id: "3_ROcQaL1uw", placeholder: true },
+  "ocean-beach": { src: "https://images.unsplash.com/photo-1594957847783-3bd86f008102", by: "Greg Bulla", user: "gregbulla", id: "cCx5cQF9BS4" }, // the OB Pier
   "point-loma": { src: "/images/neighborhoods/point-loma.jpg", by: "Kevin Dunlap", user: "kevinadunlap", id: "1Onumg48GL0" },
   "little-italy": { src: "https://images.unsplash.com/photo-1628237834470-795cf1ec58c7", by: "Kara Peak", user: "karapeakdesign", id: "uQLA85riEJA" },
   "north-park": { src: "/images/neighborhoods/north-park.jpg", by: "Mark Scott", user: "", id: "" },
@@ -40,7 +40,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "bonita": { src: "https://images.unsplash.com/photo-1641353190354-a1d4c14df4da", by: "Alyssa Best", user: "alyssa_best", id: "4e7h5Fsjh8w", placeholder: true },
   "alpine": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "lakeside": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
-  "ramona": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
+  "ramona": { src: "https://images.unsplash.com/photo-1602823997374-044b25c1577f", by: "Christopher-Lorenzo C", user: "remarketable", id: "rfp8zp98ahs" }, // Cedar Creek Falls trail, near Ramona
   "santee": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "el-cajon": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "la-mesa": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
@@ -53,7 +53,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "poway": { src: "/images/neighborhoods/poway.jpg", by: "Mark Scott", user: "", id: "" },
   "rancho-santa-fe": { src: "/images/neighborhoods/rancho-santa-fe.jpg", by: "Mark Scott", user: "", id: "" },
   "olivenhain": { src: "/images/neighborhoods/olivenhain.jpg", by: "Mark Scott", user: "", id: "" },
-  "downtown": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "" },
+  "downtown": { src: "https://images.unsplash.com/photo-1777239297872-4272c41cfc6d", by: "Jason Zeis", user: "zeis", id: "mQlA8PdRsGg" }, // downtown skyline
   "golden-hill": { src: "https://images.unsplash.com/photo-1605140323076-5b4ac968e1cf", by: "Leslie Yu", user: "hey_yu2", id: "grdhVh8pCtg", placeholder: true },
   "university-city": { src: "https://images.unsplash.com/photo-1658624251209-9f2ceb189a56", by: "Cathy Poland", user: "cathypoland", id: "D84nx8Ukce8", placeholder: true },
   "clairemont": { src: "https://images.unsplash.com/photo-1614649791027-5bf204199f4d", by: "Cory Bjork", user: "corybjork", id: "c3mDifd49y8", placeholder: true },
