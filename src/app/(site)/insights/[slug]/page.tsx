@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import MarketLetterBand from "@/components/market-letter-band";
-import ArticleNextSteps from "@/components/article-next-steps";
 import { notFound } from "next/navigation";
-import { marked } from "marked";
 import { createPublicClient as createClient } from "@/lib/supabase/public";
-import { formatDate } from "@/lib/format";
-import { CATEGORY_LABELS } from "@/components/article-card";
-import ArticleBlocks from "@/components/article-blocks";
+import ArticleView, { articleFaq, articleHtml } from "@/components/article-view";
 import type { Article } from "@/lib/types";
 import { JsonLd, SITE_URL, breadcrumbLd, clip, seoTitle } from "@/lib/site";
 
@@ -71,12 +64,8 @@ export default async function ArticleDetailPage({
     ...pool.filter((a) => a.category !== article.category),
   ].slice(0, 3);
 
-  const hasBlocks = article.blocks && article.blocks.length > 0;
-  // Drafts from the review queue are stored as HTML; older articles are markdown.
-  const html = !hasBlocks && article.body
-    ? article.body.trimStart().startsWith("<") ? article.body : await marked.parse(article.body)
-    : "";
-  const faq = (article.faq ?? []).filter(([q, a]) => q && a);
+  const html = await articleHtml(article);
+  const faq = articleFaq(article);
 
   return (
     <>
@@ -113,61 +102,7 @@ export default async function ArticleDetailPage({
         }}
       />
     )}
-    <article className="mx-auto max-w-3xl px-6 py-16 sm:px-10">
-      <Link href="/insights" className="text-sm text-navy/60 hover:text-navy">
-        ← Back to Insights
-      </Link>
-
-      <p className="eyebrow mt-6 text-gold">
-        {article.eyebrow || CATEGORY_LABELS[article.category] || article.category}
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-semibold leading-tight text-navy max-[600px]:text-[27px] max-[600px]:leading-[1.1]">
-        {article.title}
-      </h1>
-      <p className="mt-3 text-sm text-navy/50">
-        {article.category === "neighborhood-guides" ? "By Mark Scott · " : ""}
-        {formatDate(article.published_at)}
-      </p>
-
-      {article.image_url && (
-        <div className="relative mt-8 aspect-16/9 w-full overflow-hidden rounded-2xl bg-sand">
-          <Image
-            src={article.image_url}
-            alt={article.title}
-            fill
-            sizes="(min-width: 640px) 700px, 100vw"
-            className="object-cover"
-            preload
-          />
-        </div>
-      )}
-
-      {hasBlocks ? (
-        <div className="mt-8">
-          <ArticleBlocks blocks={article.blocks} />
-        </div>
-      ) : (
-        <div
-          className="article-body mt-8"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
-      )}
-      {faq.length > 0 && (
-        <section className="article-body mt-12 border-t border-sand pt-8">
-          <h2>Common questions</h2>
-          {faq.map(([q, a]) => (
-            <div key={q}>
-              <h3>{q}</h3>
-              <p>{a}</p>
-            </div>
-          ))}
-        </section>
-      )}
-    </article>
-    <ArticleNextSteps related={related} />
-    <div className="mx-auto mt-16 max-w-5xl sm:px-10">
-      <MarketLetterBand className="mb-16" />
-    </div>
+    <ArticleView article={article} related={related} html={html} />
     </>
   );
 }

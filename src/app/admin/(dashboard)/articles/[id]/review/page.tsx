@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Article } from "@/lib/types";
 import { Decide, statusTag } from "@/components/admin/article-queue";
 import DraftEditor from "@/components/admin/draft-editor";
+import { btnSecondary } from "@/components/admin/ui";
 
 export const revalidate = 0;
 
@@ -27,13 +28,16 @@ export default async function ReviewArticlePage({ params }: PageProps<"/admin/ar
           {a.check_note && !a.published && (
             <p className="text-sm text-navy/80"><b>Check before you approve:</b> {a.check_note}</p>
           )}
-          {a.published && (
-            <p className="text-sm">
-              <a className="underline decoration-gold decoration-2 underline-offset-4" href={`/insights/${a.slug}`} target="_blank" rel="noopener">
+          <p className="flex flex-wrap gap-3 pt-1">
+            <a className={btnSecondary} href={`/insights/preview/${a.id}`} target="_blank" rel="noopener">
+              Preview on the site ↗
+            </a>
+            {a.published && (
+              <a className="self-center text-sm underline decoration-gold decoration-2 underline-offset-4" href={`/insights/${a.slug}`} target="_blank" rel="noopener">
                 See it live ↗
               </a>
-            </p>
-          )}
+            )}
+          </p>
           <p className="text-sm">
             <Link className="text-navy/50 underline underline-offset-4" href={`/admin/articles/${a.id}/edit`}>
               Photo, category and other settings

@@ -179,7 +179,10 @@ export default function ArticleQueue({ articles }: { articles: Article[] }) {
                       <p className="text-sm text-navy/80"><b>Your note:</b> {d.change_notes}</p>
                     )}
                     <div className="mt-auto space-y-3 pt-3">
-                      <Link className={linkCls} href={`/admin/articles/${d.id}/review`}>Read it</Link>
+                      <p className="flex gap-4">
+                        <Link className={linkCls} href={`/admin/articles/${d.id}/review`}>Read it</Link>
+                        <a className={linkCls} href={`/insights/preview/${d.id}`} target="_blank" rel="noopener">Preview ↗</a>
+                      </p>
                       <Decide a={d} />
                     </div>
                   </div>
