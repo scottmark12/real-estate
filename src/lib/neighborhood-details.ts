@@ -171,6 +171,20 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
     headsUp: "Planes from the airport pass overhead. Homes are often older and small, and parking near the beach is tight.",
     thinkTwice: "You want newer construction or a quiet, polished feel.",
   },
+  "university-city": {
+    schools: "San Diego Unified (Standley Middle, University City High). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "The Blue Line trolley runs from UTC and UCSD to downtown, and the 5 and 805 are close. Without traffic it's about 5 minutes to Sorrento Valley, 10 to the La Jolla beaches, and 15 to downtown or the airport.",
+    fees: DEFAULT_FEES,
+    headsUp: "Construction and traffic around Westfield UTC and Genesee are constant. Some neighborhoods sit under the Miramar flight paths, so listen for jets before you buy.",
+    thinkTwice: "You want a beach town feel or older character homes.",
+  },
+  "clairemont": {
+    schools: "San Diego Unified. Clairemont High and Madison High serve much of the area, and schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things. The Blue Line trolley stops along Morena Boulevard, and the 5 and 52 are close. Without traffic it's about 10 minutes to Mission Bay and PB, 15 to UTC, and 15 to downtown or the airport.",
+    fees: DEFAULT_FEES,
+    headsUp: "Most homes are 60 or more years old, so plan for inspections and updates. Some neighborhoods sit under the Miramar flight paths, and canyon edge homes can sit in fire hazard zones.",
+    thinkTwice: "You want new construction or a walkable downtown.",
+  },
   // Urban Core
   "little-italy": {
     schools: "San Diego Unified. The district also offers school choice and magnet programs across the city.",
@@ -190,6 +204,20 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
     gettingAround: "Walk to the 30th and Fern restaurants and Balboa Park, a car or bike for the rest.",
     headsUp: "Older homes, so plan for inspections on wiring, plumbing and foundations.",
     thinkTwice: "You want new construction or a big yard.",
+  },
+  "downtown": {
+    schools: "San Diego Unified. The district also offers school choice and magnet programs across the city.",
+    gettingAround: "Walk almost everywhere. The trolley and Coaster stop downtown, and the airport is about 5 minutes away. Without traffic it's about 15 minutes to the beaches.",
+    fees: "Nearly everything is a condo with monthly HOA dues, and high rise dues can be high. Ask what's included and how healthy the reserves are.",
+    headsUp: "Padres games, concerts and conventions bring crowds and noise. Homelessness is visible in parts of the East Village, and some blocks feel very different from others.",
+    thinkTwice: "You want a yard, quiet nights or a single family house.",
+  },
+  "golden-hill": {
+    schools: "San Diego Unified. The district also offers school choice and magnet programs across the city.",
+    gettingAround: "Walk to 25th Street and Balboa Park, a car or bike for the rest. Without traffic it's about 5 minutes to downtown, 10 to the airport, and 15 to the beach.",
+    fees: DEFAULT_FEES,
+    headsUp: "The feel changes block to block, so walk the street before you buy. Older homes need inspections on wiring, plumbing and foundations.",
+    thinkTwice: "You want a polished, quiet neighborhood with no rough edges.",
   },
   hillcrest: {
     schools: "San Diego Unified. The district also offers school choice and magnet programs across the city.",
@@ -316,6 +344,13 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
     gettingAround: "A car for everything.",
     headsUp: "Many neighborhoods border open space and sit in fire hazard zones, so get insurance quotes early.",
     thinkTwice: "You want to walk to restaurants or live near the beach.",
+  },
+  "scripps-ranch": {
+    schools: "San Diego Unified (Marshall Middle, Scripps Ranch High). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things, with the 15 right there. Without traffic it's about 10 minutes to Poway, 15 to Sorrento Valley and UTC, and 25 to downtown or the beach.",
+    fees: DEFAULT_FEES,
+    headsUp: "Much of the community sits in very high fire hazard zones, and the 2003 Cedar Fire burned hundreds of homes here. Get insurance quotes early. Some areas hear jets from Miramar.",
+    thinkTwice: "You want to be near the beach or want nightlife.",
   },
   // Backcountry
   ramona: {

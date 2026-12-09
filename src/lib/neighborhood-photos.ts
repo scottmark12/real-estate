@@ -9,6 +9,11 @@ export type NeighborhoodPhoto = {
   user: string;
   id: string;
   placeholder?: boolean;
+  "downtown": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "" },
+  "golden-hill": { src: "https://images.unsplash.com/photo-1605140323076-5b4ac968e1cf", by: "Leslie Yu", user: "hey_yu2", id: "grdhVh8pCtg", placeholder: true },
+  "university-city": { src: "https://images.unsplash.com/photo-1658624251209-9f2ceb189a56", by: "Cathy Poland", user: "cathypoland", id: "D84nx8Ukce8", placeholder: true },
+  "clairemont": { src: "https://images.unsplash.com/photo-1614649791027-5bf204199f4d", by: "Cory Bjork", user: "corybjork", id: "c3mDifd49y8", placeholder: true },
+  "scripps-ranch": { src: "https://images.unsplash.com/photo-1637073418586-0bfb61f55c94", by: "Dan Porcupile", user: "danhkd25", id: "2fb-UoKaY3U", placeholder: true },
 };
 
 export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
