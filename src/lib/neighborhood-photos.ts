@@ -21,7 +21,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "la-jolla": { src: "https://images.unsplash.com/photo-1615856530122-bfac378b313b", by: "Alexia Laiter", user: "alaiterg", id: "NQqM9xQgcn8" },
   "pacific-beach": { src: "https://images.unsplash.com/photo-1611459711466-5926ba1a3d43", by: "KC Welch", user: "kcwelch330", id: "gJ0rhpCs3Zs" },
   "mission-beach": { src: "https://images.unsplash.com/photo-1630375604571-4e370942fa65", by: "Sean Mullowney", user: "sean_mullowney", id: "3BgUBmDKwiI" },
-  "ocean-beach": { src: "https://images.unsplash.com/photo-1594957847783-3bd86f008102", by: "Greg Bulla", user: "gregbulla", id: "cCx5cQF9BS4" }, // the OB Pier
+  "ocean-beach": { src: "/images/neighborhoods/ocean-beach-sunset-cliffs.jpg", by: "Jared Murray", user: "jaredmurray", id: "yPoAvYdiWiM" }, // Sunset Cliffs, at the south end of OB
   "point-loma": { src: "/images/neighborhoods/point-loma-lighthouse.jpg", by: "Carlos Gonzalez", user: "karurosux", id: "dGG65IPH5g0" }, // Old Point Loma Lighthouse, brightened
   "little-italy": { src: "https://images.unsplash.com/photo-1628237834470-795cf1ec58c7", by: "Kara Peak", user: "karapeakdesign", id: "uQLA85riEJA" },
   "north-park": { src: "/images/neighborhoods/north-park.jpg", by: "Mark Scott", user: "", id: "" },
