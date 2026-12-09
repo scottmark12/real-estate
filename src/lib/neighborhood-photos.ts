@@ -45,7 +45,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "el-cajon": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "la-mesa": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "fallbrook": { src: "https://images.unsplash.com/photo-1670022291994-7a3a57f7bc6f", by: "Remy K", user: "remy_kreuz", id: "JEfv2vCnNTg", placeholder: true },
-  "valley-center": { src: "https://images.unsplash.com/photo-1670022291994-7a3a57f7bc6f", by: "Remy K", user: "remy_kreuz", id: "JEfv2vCnNTg", placeholder: true },
+  "valley-center": { src: "/images/neighborhoods/valley-center.jpg", by: "Mark Scott", user: "", id: "" },
   "san-marcos": { src: "/images/neighborhoods/san-marcos.jpg", by: "Mark Scott", user: "", id: "" },
   "vista": { src: "/images/neighborhoods/vista.jpg", by: "Mark Scott", user: "", id: "" },
   "4s-ranch": { src: "/images/neighborhoods/4s-ranch.jpg", by: "Mark Scott", user: "", id: "" },
