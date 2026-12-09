@@ -31,7 +31,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "escondido": { src: "/images/neighborhoods/escondido.jpg", by: "Mark Scott", user: "", id: "" },
   "julian": { src: "https://images.unsplash.com/photo-1585248991867-541c4a76cedb", by: "Aubrey Odom", user: "octoberroses", id: "ukTcfBSGxHo" },
   "del-mar": { src: "/images/neighborhoods/del-mar.jpg", by: "Mark Scott", user: "", id: "" },
-  "carmel-valley": { src: "https://images.unsplash.com/photo-1647670545038-84090e69c79b", by: "KC Welch", user: "kcwelch330", id: "sIncdE6Z7Zs", placeholder: true },
+  "carmel-valley": { src: "/images/neighborhoods/carmel-valley.jpg", by: "KC Welch", user: "kcwelch330", id: "sIncdE6Z7Zs", placeholder: true }, // Unsplash photo, color graded to match Mark's shots
   "south-park": { src: "/images/neighborhoods/south-park.jpg", by: "Mark Scott", user: "", id: "" },
   "kensington": { src: "https://images.unsplash.com/photo-1707078515416-d86759251d21", by: "Caroline Ross", user: "caroline_ross", id: "--bULIJx9ec", placeholder: true },
   "mission-hills": { src: "https://images.unsplash.com/photo-1707078515416-d86759251d21", by: "Caroline Ross", user: "caroline_ross", id: "--bULIJx9ec", placeholder: true },
@@ -61,7 +61,7 @@ export function photoUrl(p: NeighborhoodPhoto, width = 1200) {
 }
 
 export function photoCredit(p: NeighborhoodPhoto) {
-  if (!p.src.startsWith("https://images.unsplash.com/")) return null;
+  if (!p.user) return null;
   return {
     name: p.by,
     href: `https://unsplash.com/@${p.user}?utm_source=markscott&utm_medium=referral`,
