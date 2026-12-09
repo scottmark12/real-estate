@@ -22,7 +22,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "pacific-beach": { src: "https://images.unsplash.com/photo-1611459711466-5926ba1a3d43", by: "KC Welch", user: "kcwelch330", id: "gJ0rhpCs3Zs" },
   "mission-beach": { src: "https://images.unsplash.com/photo-1630375604571-4e370942fa65", by: "Sean Mullowney", user: "sean_mullowney", id: "3BgUBmDKwiI" },
   "ocean-beach": { src: "https://images.unsplash.com/photo-1594957847783-3bd86f008102", by: "Greg Bulla", user: "gregbulla", id: "cCx5cQF9BS4" }, // the OB Pier
-  "point-loma": { src: "/images/neighborhoods/point-loma.jpg", by: "Kevin Dunlap", user: "kevinadunlap", id: "1Onumg48GL0" },
+  "point-loma": { src: "/images/neighborhoods/point-loma-lighthouse.jpg", by: "Carlos Gonzalez", user: "karurosux", id: "dGG65IPH5g0" }, // Old Point Loma Lighthouse, brightened
   "little-italy": { src: "https://images.unsplash.com/photo-1628237834470-795cf1ec58c7", by: "Kara Peak", user: "karapeakdesign", id: "uQLA85riEJA" },
   "north-park": { src: "/images/neighborhoods/north-park.jpg", by: "Mark Scott", user: "", id: "" },
   "hillcrest": { src: "https://images.unsplash.com/photo-1574731947907-b6cb422cbbbd", by: "Taylor Rooney", user: "rooney", id: "4LbH5G4RZ4Q" },
