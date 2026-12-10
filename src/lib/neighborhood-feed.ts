@@ -55,12 +55,19 @@ export const NEIGHBORHOOD_FEED: Record<string, FeedArea> = {
   ramona: CITY("Ramona"),
   julian: CITY("Julian"),
   "mission-valley": { zip: "92108" },
-  "kearny-mesa": { zip: "92111", q: "Kearny Mesa" },
   tierrasanta: { zip: "92124" },
   "mira-mesa": { zip: "92126" },
-  "sorrento-valley": { zip: "92121" },
+  "torrey-hills": { zip: "92130", q: "Torrey Hills" },
   "national-city": CITY("National City"),
   "otay-ranch": { city: "Chula Vista", q: "Otay Ranch" },
+  "rancho-penasquitos": { zip: "92129" },
+  "del-cerro": { zip: "92120", q: "Del Cerro" },
+  "san-carlos": { zip: "92119" },
+  "allied-gardens": { zip: "92120", q: "Allied Gardens" },
+  "normal-heights": { zip: "92116", q: "Normal Heights" },
+  "spring-valley": CITY("Spring Valley"),
+  "lemon-grove": CITY("Lemon Grove"),
+  "rancho-san-diego": { city: "El Cajon", q: "Rancho San Diego" },
 };
 
 export function buyHref(slug: string, name: string) {

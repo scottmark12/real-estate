@@ -59,12 +59,19 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "clairemont": { src: "https://images.unsplash.com/photo-1614649791027-5bf204199f4d", by: "Cory Bjork", user: "corybjork", id: "c3mDifd49y8", placeholder: true },
   "scripps-ranch": { src: "https://images.unsplash.com/photo-1637073418586-0bfb61f55c94", by: "Dan Porcupile", user: "danhkd25", id: "2fb-UoKaY3U", placeholder: true },
   "mission-valley": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
-  "kearny-mesa": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "tierrasanta": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "mira-mesa": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
-  "sorrento-valley": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "torrey-hills": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "national-city": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "otay-ranch": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "rancho-penasquitos": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "del-cerro": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "san-carlos": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "allied-gardens": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "normal-heights": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "spring-valley": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "lemon-grove": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "rancho-san-diego": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
 };
 
 export function photoUrl(p: NeighborhoodPhoto, width = 1200) {

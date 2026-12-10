@@ -42,7 +42,7 @@ export async function generateMetadata({
   if (!n) return {};
   return {
     title: { absolute: `${n.name} Homes for Sale & Guide | Mark Scott` },
-    description: `${n.tagline} Homes for sale, prices and the honest trade offs from a local agent.`,
+    description: `${n.tagline}${n.alsoCovers ? ` Also covers ${n.alsoCovers.map((a) => a.name).join(" and ")}.` : ""} Homes for sale, prices and the honest trade offs from a local agent.`,
     alternates: { canonical: `/neighborhoods/${n.slug}` },
     openGraph: NEIGHBORHOOD_PHOTOS[n.slug]
       ? { images: [{ url: photoUrl(NEIGHBORHOOD_PHOTOS[n.slug], 1200), width: 1200 }] }
@@ -299,6 +299,12 @@ export default async function NeighborhoodPage({
                 <span className="eyebrow mt-2 block text-navy/50">Mark&apos;s take</span>
               </blockquote>
             )}
+            {n.alsoCovers?.map((a) => (
+              <div key={a.name} className="mt-4">
+                <h2 className="font-display text-2xl font-normal text-navy">{a.name}</h2>
+                <p className="mt-2">{a.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -51,6 +51,9 @@ export type Neighborhood = {
   lat: number;
   lng: number;
   markTake?: string;
+  // Nearby places too small for their own page, each shown as a named
+  // section so the page can still rank for that name.
+  alsoCovers?: { name: string; text: string }[];
 };
 
 export const PRICE_TIERS: Record<Neighborhood["priceTier"], string> = {
@@ -324,6 +327,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     tradeoffs: "Very expensive, tourist traffic in the village, and limited parking.",
     tags: ["Coastal village", "Surf", "Upscale"],
     traits: t(2, 3, 2, 3, 3, 2, 3, 3, 2, 3, 0),
+    alsoCovers: [
+      {
+        name: "Bird Rock",
+        text: "Bird Rock is the south end of La Jolla, along La Jolla Boulevard. It has its own little strip of coffee shops and restaurants, tide pools at the end of the street and slightly smaller lots and prices than the Village. It's one of the most walkable parts of La Jolla day to day.",
+      },
+    ],
   },
   {
     slug: "pacific-beach",
@@ -428,6 +437,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     tradeoffs: "Older homes that often need updates, few walkable main streets, and some areas hear Miramar jets.",
     tags: ["Value", "Family friendly", "Near the bay"],
     traits: t(1, 2, 2, 2, 1, 2, 1, 0, 1, 3, 0),
+    alsoCovers: [
+      {
+        name: "Kearny Mesa and Convoy Street",
+        text: "Kearny Mesa sits just east of Clairemont across the 805. It's mostly offices, auto dealers and Montgomery Field, so there are only a handful of homes, but it's home to Convoy Street, the biggest stretch of Asian restaurants, bakeries and markets in the county. If you live in Clairemont, Convoy is a five minute drive and probably where you'll eat most weeks.",
+      },
+    ],
   },
 
   // Urban Core
@@ -464,6 +479,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     tradeoffs: "Parking is tight, older homes need work, and it's a drive to the beach.",
     tags: ["City energy", "Breweries", "Bungalows"],
     traits: t(3, 0, 3, 1, 0, 1, 3, 0, 2, 2, 0),
+    alsoCovers: [
+      {
+        name: "University Heights",
+        text: "University Heights sits on the west side of North Park, between Hillcrest and the canyons above Mission Valley. Park Boulevard is its main street, with restaurants, bars and coffee shops, and Trolley Barn Park is the neighborhood's front yard. It's mostly apartments and condos, with a smaller set of craftsman and Spanish style houses that rarely come up for sale.",
+      },
+    ],
   },
   {
     slug: "south-park",
@@ -551,6 +572,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     tradeoffs: "Few homes come up for sale, and there's not much nightlife nearby.",
     tags: ["Historic homes", "Quiet", "Central"],
     traits: t(1, 0, 3, 1, 0, 1, 2, 0, 0, 3, 0),
+    alsoCovers: [
+      {
+        name: "Talmadge",
+        text: "Talmadge sits just east of Kensington, between Fairmount Avenue and the College Area. It's known for its 1920s and 30s Spanish style homes, old lamp posts on the main streets and a quiet, tucked away feel. Prices usually run a little under Kensington, and El Cajon Boulevard and the shops on Adams Avenue are close.",
+      },
+    ],
   },
   {
     slug: "mission-hills",
@@ -568,6 +595,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     tradeoffs: "Older homes come with older systems, and some streets sit under the flight path.",
     tags: ["Historic homes", "Views", "Central"],
     traits: t(2, 0, 3, 1, 0, 1, 2, 0, 1, 3, 0),
+    alsoCovers: [
+      {
+        name: "Old Town",
+        text: "Old Town sits at the foot of Mission Hills, where San Diego started. It's mostly a historic park, restaurants and shops for visitors, with only a small number of condos and homes. Most people who want to live near it buy in Mission Hills just up the hill, and the Old Town Transit Center has the trolley, the Coaster and Amtrak.",
+      },
+    ],
   },
 
   // South Bay & Coronado
@@ -886,24 +919,6 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     traits: t(2, 1, 3, 2, 0, 1, 2, 0, 3, 0, 0),
   },
   {
-    slug: "kearny-mesa",
-    lat: 32.8251,
-    lng: -117.1458,
-    name: "Kearny Mesa",
-    region: "Central Coast",
-    priceTier: 1,
-    tagline: "San Diego's best food street on Convoy, central to everything, with a small but growing number of places to live.",
-    about: [
-      "Kearny Mesa is mostly a business district, with offices, auto dealers and Montgomery Field airport. What it's known for is Convoy Street, the biggest cluster of Asian restaurants, bakeries and markets in the county.",
-      "Housing is limited and mostly newer condos and townhomes, with older single family streets in the Serra Mesa area next door. The 163, 805 and 15 are all close.",
-      "Days here mean eating your way down Convoy, a quick drive to Mission Valley or Clairemont, and about 15 minutes to downtown or the beach.",
-    ],
-    highlights: ["Convoy Street restaurants", "Central to the 163, 805 and 15", "Newer condos and townhomes"],
-    tradeoffs: "It's a business district first, so there aren't many homes or quiet streets, and Montgomery Field and the freeways bring noise.",
-    tags: ["Food scene", "Central", "Condos"],
-    traits: t(1, 1, 3, 2, 0, 1, 3, 0, 2, 1, 0),
-  },
-  {
     slug: "tierrasanta",
     lat: 32.8227,
     lng: -117.1006,
@@ -940,22 +955,28 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     traits: t(1, 1, 2, 3, 0, 2, 2, 0, 2, 3, 0),
   },
   {
-    slug: "sorrento-valley",
-    lat: 32.9065,
-    lng: -117.2185,
-    name: "Sorrento Valley and Torrey Hills",
+    slug: "torrey-hills",
+    lat: 32.9155,
+    lng: -117.2155,
+    name: "Torrey Hills",
     region: "Inland North County",
     priceTier: 3,
-    tagline: "Live next to the biotech corridor, with newer homes in Torrey Hills and Del Mar's beaches ten minutes away.",
+    tagline: "Newer homes next to the Sorrento Valley job center, with Del Mar's beaches ten minutes away.",
     about: [
-      "Sorrento Valley itself is mostly offices and labs, the heart of San Diego's biotech and tech jobs. The homes are next door in Torrey Hills and Sorrento Hills, mostly newer townhomes and single family houses built in the late 1990s and 2000s.",
+      "Torrey Hills sits on the hills just east of Del Mar, mostly newer townhomes and single family houses built in the late 1990s and 2000s, with its own small shopping center and parks.",
       "The Sorrento Valley Coaster station connects north to the beach towns and south to downtown, and the 5 and 805 meet right here.",
       "Days here mean the Los Peñasquitos Canyon and lagoon trails, Torrey Pines State Reserve and beach a few minutes west, and Del Mar and Carmel Valley for dinner.",
     ],
-    highlights: ["Walk or bike to the Sorrento Valley job center", "Torrey Pines and Del Mar beaches nearby", "Coaster station", "Newer homes in Torrey Hills"],
+    highlights: ["Minutes to the Sorrento Valley job center", "Torrey Pines and Del Mar beaches nearby", "Coaster station", "Newer homes"],
     tradeoffs: "There's no real town center, the 5 and 805 merge is one of the busiest in the county, and Mello Roos and HOA fees are common.",
     tags: ["Commute", "Newer homes", "Near the beach"],
     traits: t(1, 2, 2, 3, 1, 2, 1, 1, 2, 2, 0),
+    alsoCovers: [
+      {
+        name: "Sorrento Valley",
+        text: "Sorrento Valley is the valley floor just below Torrey Hills, and it's almost all offices and labs, the heart of San Diego's biotech and tech jobs. There are very few homes in the valley itself, so most people who work there live in Torrey Hills, Carmel Valley, Mira Mesa or University City and drive or ride the Coaster in.",
+      },
+    ],
   },
   {
     slug: "national-city",
@@ -992,6 +1013,152 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     tradeoffs: "Car dependent and far from the beach, with Mello Roos and HOA costs on most homes and a slow commute north at rush hour.",
     tags: ["Newer homes", "Planned community", "Parks"],
     traits: t(1, 0, 1, 0, 0, 2, 1, 1, 2, 3, 0),
+  },
+
+  // Added Dec 9 2026: the rest of central and East County
+  {
+    slug: "rancho-penasquitos",
+    lat: 32.9595,
+    lng: -117.121,
+    name: "Rancho Peñasquitos",
+    region: "Inland North County",
+    priceTier: 2,
+    tagline: "A big, established suburb off the 15 and 56, with Poway schools and a canyon preserve running along its edge.",
+    about: [
+      "Rancho Peñasquitos, or PQ to locals, is a large suburb in the northern part of the city of San Diego, built mostly in the 1970s and 80s with single family homes, townhomes and some condos.",
+      "It sits between the 15 and the 56, so Sorrento Valley, UTC and the beach towns are an easy drive west, and Black Mountain and Los Peñasquitos Canyon Preserve frame the neighborhood.",
+      "Days here mean the canyon trails and the waterfall, hiking or biking up Black Mountain, neighborhood parks and pools, and a 20 minute drive to Del Mar.",
+    ],
+    highlights: ["Los Peñasquitos Canyon Preserve", "Black Mountain Open Space Park", "Poway Unified schools", "Easy drive to Sorrento Valley on the 56"],
+    tradeoffs: "Car dependent and far from the beach, canyon edge homes face fire risk, and most homes are 40 or more years old.",
+    tags: ["Suburban", "Trails", "Commute"],
+    traits: t(0, 1, 1, 3, 0, 3, 1, 0, 2, 3, 0),
+  },
+  {
+    slug: "del-cerro",
+    lat: 32.7883,
+    lng: -117.0723,
+    name: "Del Cerro",
+    region: "East County",
+    priceTier: 2,
+    tagline: "Mid century hillside homes with canyon and city views, tucked between Lake Murray and the 8.",
+    about: [
+      "Del Cerro is a hillside neighborhood in the eastern part of the city of San Diego, north of the 8 and SDSU. Most homes are single story mid century houses from the 1950s and 60s, many on bigger lots than you'll find closer in, and a lot of them have canyon or city views.",
+      "It feels quiet and residential, with winding streets and very little through traffic, and Lake Murray and Mission Trails are a few minutes away.",
+      "Days here mean walks around Lake Murray, a quick drive to Mission Valley for shopping, and an easy hop on the 8 to downtown or the beach.",
+    ],
+    highlights: ["Hillside homes with views", "Lake Murray nearby", "Bigger lots than most central neighborhoods", "Quick access to the 8"],
+    tradeoffs: "Car dependent, hillside homes can sit in fire hazard zones, and the streets near SDSU see students and game day traffic.",
+    tags: ["Views", "Mid century", "Quiet"],
+    traits: t(0, 0, 2, 1, 0, 2, 1, 0, 1, 3, 0),
+  },
+  {
+    slug: "san-carlos",
+    lat: 32.8016,
+    lng: -117.0329,
+    name: "San Carlos",
+    region: "East County",
+    priceTier: 2,
+    tagline: "Mid century homes at the foot of Cowles Mountain, with Lake Murray and Mission Trails right there.",
+    about: [
+      "San Carlos is a residential neighborhood in the eastern part of the city of San Diego, between Lake Murray and Mission Trails Regional Park. Most homes are single family houses built in the 1960s and 70s.",
+      "The Cowles Mountain trailhead is in the neighborhood, and the Lake Murray loop is a short walk or drive, so it's one of the best places in the city to live if you hike or run.",
+      "Days here mean sunrise hikes up Cowles, runs around the lake, and Navajo Road and Grossmont Center for errands, with downtown about 20 minutes away on the 8.",
+    ],
+    highlights: ["Cowles Mountain trailhead", "Lake Murray", "Mission Trails Regional Park", "Mostly single family homes"],
+    tradeoffs: "Car dependent and far from the beach, homes near the open space can sit in fire hazard zones, and summers run warmer than the coast.",
+    tags: ["Trails", "Lake", "Quiet"],
+    traits: t(0, 0, 2, 1, 0, 3, 1, 0, 1, 3, 0),
+  },
+  {
+    slug: "allied-gardens",
+    lat: 32.7985,
+    lng: -117.088,
+    name: "Allied Gardens",
+    region: "East County",
+    priceTier: 2,
+    tagline: "Flat, friendly streets of 1950s homes near Mission Trails, the river and the Green Line trolley.",
+    about: [
+      "Allied Gardens is a neighborhood in the eastern part of the city of San Diego, built mostly in the 1950s with single story homes on flat, walkable streets. It sits between Mission Valley, Del Cerro and the San Diego River.",
+      "The Grantville trolley station is nearby on the Green Line, and the 8 and 15 are close, so getting to Mission Valley or downtown is easy.",
+      "Days here mean the local park and rec center, bike rides on the river trail, Mission Trails a few minutes north, and Mission Gorge Road for errands.",
+    ],
+    highlights: ["Flat streets of mid century homes", "Near Mission Trails and the San Diego River", "Grantville trolley station", "Close to the 8 and 15"],
+    tradeoffs: "Older homes often need updates, Mission Gorge Road traffic is heavy, and it's a drive to the beach.",
+    tags: ["Mid century", "Value", "Central"],
+    traits: t(1, 0, 2, 1, 0, 2, 1, 0, 1, 3, 0),
+  },
+  {
+    slug: "normal-heights",
+    lat: 32.7623,
+    lng: -117.1187,
+    name: "Normal Heights",
+    region: "Urban Core",
+    priceTier: 2,
+    tagline: "Craftsman bungalows and Adams Avenue, one of the city's best neighborhood main streets.",
+    about: [
+      "Normal Heights sits on a mesa between North Park and Kensington, above Mission Valley. The housing is a mix of 1910s to 1930s craftsman bungalows, Spanish style homes and older apartments and condos.",
+      "Adams Avenue runs through the middle, lined with bars, restaurants, coffee shops and antique stores, and it hosts the Adams Avenue Street Fair every fall.",
+      "Days here mean walking to dinner on Adams, the canyon parks along the edge of the mesa, and an easy drive to downtown, Mission Valley and North Park.",
+    ],
+    highlights: ["Adams Avenue restaurants and bars", "Craftsman bungalows", "Adams Avenue Street Fair", "Ten minutes to downtown"],
+    tradeoffs: "Older homes need careful inspections, parking is tight near Adams, and homes near the 805 and 15 hear the freeway.",
+    tags: ["Walkable", "Historic homes", "Food scene"],
+    traits: t(2, 1, 3, 1, 0, 1, 3, 0, 2, 2, 0),
+  },
+  {
+    slug: "spring-valley",
+    lat: 32.7448,
+    lng: -116.9989,
+    name: "Spring Valley",
+    region: "East County",
+    priceTier: 1,
+    tagline: "One of the more affordable ways into a single family home close to the city, with hills, bigger lots and Sweetwater Reservoir nearby.",
+    about: [
+      "Spring Valley is a large unincorporated community east of Lemon Grove and south of La Mesa. Most homes are single family houses from the 1950s through the 80s, and some sit on bigger, hillier lots than you'll find closer in.",
+      "The 94 and 125 run through it, so downtown is about 20 minutes away, and Sweetwater Summit Regional Park and the reservoir trails are on the south side.",
+      "Days here mean the Sweetwater trails, Dictionary Hill views, the shopping along Jamacha and Sweetwater Roads, and an easy drive to La Mesa Village.",
+    ],
+    highlights: ["Single family homes at lower prices", "Bigger lots on the hills", "Sweetwater Summit Regional Park", "The 94 and 125"],
+    tradeoffs: "The feel changes a lot street to street, summers are hot, and it's a long drive to the beach.",
+    tags: ["Value", "Houses", "Space"],
+    traits: t(0, 0, 2, 0, 0, 2, 1, 0, 1, 3, 1),
+  },
+  {
+    slug: "lemon-grove",
+    lat: 32.7426,
+    lng: -117.0314,
+    name: "Lemon Grove",
+    region: "East County",
+    priceTier: 1,
+    tagline: "A small city with a giant lemon, the trolley and some of the most affordable houses this close to downtown.",
+    about: [
+      "Lemon Grove is a small city between San Diego and La Mesa, mostly single family homes from the 1940s through the 70s, with some newer townhomes near the trolley.",
+      "The Orange Line trolley stops downtown in Lemon Grove, and the 94 and 125 are close, so it's about 15 minutes to downtown San Diego.",
+      "Days here mean the small downtown around the big lemon, Berry Street Park, quick trips to La Mesa Village, and short drives to just about everywhere central.",
+    ],
+    highlights: ["Orange Line trolley", "About 15 minutes to downtown", "Single family homes at lower prices", "Small town feel"],
+    tradeoffs: "A small downtown with few restaurants, summers run warm, and the feel changes block to block.",
+    tags: ["Value", "Trolley", "Houses"],
+    traits: t(1, 0, 2, 0, 0, 1, 1, 0, 1, 3, 0),
+  },
+  {
+    slug: "rancho-san-diego",
+    lat: 32.7473,
+    lng: -116.935,
+    name: "Rancho San Diego",
+    region: "East County",
+    priceTier: 2,
+    tagline: "Planned neighborhoods in the hills east of El Cajon, with golf, the Sweetwater River and newer homes.",
+    about: [
+      "Rancho San Diego is an unincorporated community in the hills southeast of El Cajon, built mostly from the 1970s through the 2000s with single family homes, townhomes and some larger view lots.",
+      "Cuyamaca College and the Rancho San Diego Towne Center are the hubs, and the Sweetwater River runs along the south side with trails and open space.",
+      "Days here mean golf at Steele Canyon or Cottonwood, hikes on the nearby hills and river trails, and about 25 minutes to downtown on the 94 or the 8.",
+    ],
+    highlights: ["Golf nearby", "Sweetwater River trails", "Newer single family homes", "Hillside view lots"],
+    tradeoffs: "Car dependent and far from the coast, summers are hot, and homes near open space carry fire risk.",
+    tags: ["Suburban", "Golf", "Space"],
+    traits: t(0, 0, 1, 0, 0, 2, 1, 2, 1, 3, 1),
   },
 
   // Backcountry

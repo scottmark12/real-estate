@@ -29,12 +29,19 @@ const TRADEOFF_BULLETS: Record<string, string[]> = {
   eastlake: ["Far from the beach and downtown", "Mello Roos and HOA costs are common"],
   "rancho-bernardo": ["Car dependent and far from the beach", "Some neighborhoods are older and quiet"],
   "mission-valley": ["Almost everything is a condo with HOA dues", "Heavy traffic on the 8", "Parts of the valley floor sit in the river's flood zone"],
-  "kearny-mesa": ["A business district first, with few homes or quiet streets", "Noise from Montgomery Field and the freeways"],
   tierrasanta: ["Car dependent and far from the beach", "Fire risk on canyon edges", "Parts were a WWII training ground, so read the disclosures"],
   "mira-mesa": ["Jets from MCAS Miramar are part of life", "Heavy traffic on Mira Mesa Boulevard", "Mostly older homes, and you'll drive for most things"],
-  "sorrento-valley": ["No real town center", "The 5 and 805 merge is one of the busiest in the county", "Mello Roos and HOA fees are common"],
+  "torrey-hills": ["No real town center", "The 5 and 805 merge is one of the busiest in the county", "Mello Roos and HOA fees are common"],
   "national-city": ["Noise and truck traffic near the freeways and the bayfront industry", "The feel changes a lot block to block"],
   "otay-ranch": ["Car dependent and far from the beach", "Mello Roos and HOA costs on most homes", "A slow commute north at rush hour"],
+  "rancho-penasquitos": ["Car dependent and far from the beach", "Fire risk on canyon edges", "Most homes are 40 or more years old"],
+  "del-cerro": ["Car dependent", "Hillside homes can sit in fire hazard zones", "Streets near SDSU see students and game day traffic"],
+  "san-carlos": ["Car dependent and far from the beach", "Homes near the open space can sit in fire hazard zones", "Summers run warmer than the coast"],
+  "allied-gardens": ["Older homes often need updates", "Heavy traffic on Mission Gorge Road", "A drive to the beach"],
+  "normal-heights": ["Older homes need careful inspections", "Parking is tight near Adams Avenue", "Homes near the 805 and 15 hear the freeway"],
+  "spring-valley": ["The feel changes a lot street to street", "Hot summers", "A long drive to the beach"],
+  "lemon-grove": ["A small downtown with few restaurants", "Summers run warm", "The feel changes block to block"],
+  "rancho-san-diego": ["Car dependent and far from the coast", "Hot summers", "Fire risk near open space"],
 };
 
 export function tradeoffBullets(n: Neighborhood): string[] {
@@ -367,13 +374,6 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
     headsUp: "Parts of the valley floor sit in the San Diego River flood zone, so check the flood map and insurance for any home. Game days at Snapdragon Stadium bring crowds and traffic.",
     thinkTwice: "You want a single family house with a yard or a beach town feel.",
   },
-  "kearny-mesa": {
-    schools: "San Diego Unified (Serra High serves much of the area). Schools are assigned by address, so confirm with the district.",
-    gettingAround: "A car for most things, with the 163, 805 and 15 close by. Without traffic it's about 15 minutes to downtown, the airport or the beach, and 10 to UTC.",
-    fees: DEFAULT_FEES,
-    headsUp: "It's mostly offices, dealers and industrial space, so check what's next door to any home. Montgomery Field sits in the middle of the area, so listen for small planes and helicopters.",
-    thinkTwice: "You want a quiet residential neighborhood or a walkable main street.",
-  },
   tierrasanta: {
     schools: "San Diego Unified (De Portola Middle, Serra High). Schools are assigned by address, so confirm with the district.",
     gettingAround: "A car for most things, with the 15 and the 52 close by. Without traffic it's about 10 minutes to Mission Valley, 20 to downtown, and 25 to the beach.",
@@ -388,7 +388,7 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
     headsUp: "MCAS Miramar is next door, so jets and helicopters are part of daily life, and some streets are louder than others. Most homes are 40 or more years old.",
     thinkTwice: "You need quiet skies or want a beach town feel.",
   },
-  "sorrento-valley": {
+  "torrey-hills": {
     schools: "Torrey Hills is in Del Mar Union for kindergarten to 6th grade and San Dieguito Union for middle and high school (Torrey Pines High). Other pockets are in San Diego Unified, so confirm by address.",
     gettingAround: "A car for most things. The Sorrento Valley Coaster station is close, and the 5 and 805 meet here. Without traffic it's about 10 minutes to the Del Mar and Torrey Pines beaches and 20 to downtown.",
     fees: "Mello Roos taxes and HOA dues are common on the newer homes, so ask for both before you write an offer.",
@@ -408,6 +408,63 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
     fees: "Most homes carry Mello Roos taxes and HOA dues, and together they can add several hundred dollars a month, so ask for both before you write an offer.",
     headsUp: "Some villages are still under construction, so expect new building nearby. The eastern edge borders open space that can sit in fire hazard zones.",
     thinkTwice: "You want to walk to the beach or live in an older neighborhood with character.",
+  },
+  // Added Dec 9 2026: the rest of central and East County
+  "rancho-penasquitos": {
+    schools: "Poway Unified (Mt. Carmel High and Westview High serve most of the area). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things, with the 15 and 56 on either side. Without traffic it's about 15 minutes to Sorrento Valley and UTC, 20 to Del Mar, and 25 to downtown.",
+    fees: "Many older streets have no HOA, while newer pockets and townhomes do, and a few carry Mello Roos. Ask for both before you write an offer.",
+    headsUp: "Homes along Black Mountain and the canyon edges can sit in fire hazard zones, so get insurance quotes early. Most homes are from the 1970s and 80s, so check roofs, plumbing and windows.",
+    thinkTwice: "You want to walk to the beach or to restaurants.",
+  },
+  "del-cerro": {
+    schools: "San Diego Unified (Lewis Middle, Patrick Henry High). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things, with the 8 right below. Without traffic it's about 10 minutes to Mission Valley, 15 to downtown, and 20 to the beach.",
+    fees: DEFAULT_FEES,
+    headsUp: "Hillside and canyon edge homes can sit in fire hazard zones, so get insurance quotes early. Some streets close to SDSU have student rentals, so walk the block on a weekend night.",
+    thinkTwice: "You want to walk to shops and restaurants or live near the beach.",
+  },
+  "san-carlos": {
+    schools: "San Diego Unified (Lewis Middle, Patrick Henry High). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things, with the 8 and 125 close by. Without traffic it's about 15 minutes to Mission Valley, 20 to downtown, and 25 to the beach.",
+    fees: DEFAULT_FEES,
+    headsUp: "Homes that back up to Mission Trails and Cowles Mountain can sit in fire hazard zones, so get insurance quotes early. Most homes are from the 1960s and 70s.",
+    thinkTwice: "You want a beach town or a walkable main street.",
+  },
+  "allied-gardens": {
+    schools: "San Diego Unified (Lewis Middle, Patrick Henry High). Schools are assigned by address, so confirm with the district.",
+    gettingAround: "The Green Line trolley stops at Grantville, and the 8 and 15 are close. Without traffic it's about 10 minutes to Mission Valley, 15 to downtown, and 20 to the beach.",
+    fees: DEFAULT_FEES,
+    headsUp: "Most homes are from the 1950s, so check the sewer line, electrical and foundation. Homes near the San Diego River can sit in a flood zone, so check the map.",
+    thinkTwice: "You want newer construction or a beach town feel.",
+  },
+  "normal-heights": {
+    schools: "San Diego Unified. Schools are assigned by address, and the district also offers school choice and magnet programs, so confirm with the district.",
+    gettingAround: "Walk and bike around Adams Avenue, with buses on Adams and El Cajon Boulevard. The 805 and 15 are close, and without traffic it's about 10 minutes to downtown and 15 to the beach.",
+    fees: DEFAULT_FEES,
+    headsUp: "Many homes are 90 or more years old, so check the foundation, wiring and sewer line. Some streets are historic districts with rules on exterior changes.",
+    thinkTwice: "You want newer construction, a big yard or easy parking.",
+  },
+  "spring-valley": {
+    schools: "La Mesa Spring Valley School District for kindergarten to 8th grade, then Grossmont Union for high school. Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for most things, with the 94 and 125 running through. Without traffic it's about 20 minutes to downtown and 30 to the beach.",
+    fees: DEFAULT_FEES,
+    headsUp: "Spring Valley is unincorporated, so the county handles permits and services. Some hillside lots are steep or on septic, and homes near open space can sit in fire hazard zones.",
+    thinkTwice: "You want a walkable town center or to be near the coast.",
+  },
+  "lemon-grove": {
+    schools: "Lemon Grove School District for kindergarten to 8th grade, then Grossmont Union for high school. Schools are assigned by address, so confirm with the district.",
+    gettingAround: "The Orange Line trolley stops downtown, and the 94 and 125 are close. Without traffic it's about 15 minutes to downtown and 25 to the beach.",
+    fees: DEFAULT_FEES,
+    headsUp: "Older homes need careful inspections, and homes near the 94 and the trolley line hear more noise. Walk the street before you buy, since it changes block to block.",
+    thinkTwice: "You want a busy restaurant scene or a beach town feel.",
+  },
+  "rancho-san-diego": {
+    schools: "A few elementary districts split the area (mostly Cajon Valley and La Mesa Spring Valley), then Grossmont Union for high school. Schools are assigned by address, so confirm with the district.",
+    gettingAround: "A car for everything, with the 94, 125 and 8 nearby. Without traffic it's about 25 minutes to downtown and 35 to the beach.",
+    fees: "Many neighborhoods have HOAs, and some newer ones carry Mello Roos, so ask for both before you write an offer.",
+    headsUp: "Rancho San Diego is unincorporated, so the county handles permits and services. Homes on the hills and near open space can sit in high fire hazard zones, so get insurance quotes early.",
+    thinkTwice: "You need a short commute or want to be near the beach.",
   },
   // Backcountry
   ramona: {

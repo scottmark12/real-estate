@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Neighborhood pages that were merged into a neighbor keep their links.
+  async redirects() {
+    return [
+      { source: "/neighborhoods/kearny-mesa", destination: "/neighborhoods/clairemont", permanent: true },
+      { source: "/neighborhoods/sorrento-valley", destination: "/neighborhoods/torrey-hills", permanent: true },
+    ];
+  },
   images: {
     // AVIF first (about half the size of WebP), cached for a month at the edge.
     formats: ["image/avif", "image/webp"],
