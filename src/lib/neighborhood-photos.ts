@@ -39,10 +39,10 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "eastlake": { src: "https://images.unsplash.com/photo-1641353190354-a1d4c14df4da", by: "Alyssa Best", user: "alyssa_best", id: "4e7h5Fsjh8w", placeholder: true },
   "bonita": { src: "https://images.unsplash.com/photo-1641353190354-a1d4c14df4da", by: "Alyssa Best", user: "alyssa_best", id: "4e7h5Fsjh8w", placeholder: true },
   "alpine": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
-  "lakeside": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
+  "lakeside": { src: "/images/neighborhoods/lakeside.jpg", by: "Christopher-Lorenzo C", user: "remarketable", id: "bGT7xhWoIus", placeholder: true }, // Mission Trails backcountry, graded to the site blue; stand in until we have a Lakeside shot
   "ramona": { src: "https://images.unsplash.com/photo-1602823997374-044b25c1577f", by: "Christopher-Lorenzo C", user: "remarketable", id: "rfp8zp98ahs" }, // Cedar Creek Falls trail, near Ramona
-  "santee": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
-  "el-cajon": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
+  "santee": { src: "/images/neighborhoods/santee.jpg", by: "Christopher-Lorenzo C", user: "remarketable", id: "rACz5LIXF8g" }, // Mission Trails peaks on Santee's edge, graded to the site blue
+  "el-cajon": { src: "/images/neighborhoods/el-cajon.jpg", by: "Carolina Ramirez", user: "carolina_25", id: "b9FO_nrEFOM" }, // El Cajon valley, graded to the site blue
   "la-mesa": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "fallbrook": { src: "/images/neighborhoods/fallbrook.jpg", by: "Mark Scott", user: "", id: "" },
   "valley-center": { src: "/images/neighborhoods/valley-center.jpg", by: "Mark Scott", user: "", id: "" },
