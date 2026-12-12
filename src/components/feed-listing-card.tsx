@@ -1,7 +1,7 @@
 import Link from "next/link";
 import HeartToggle from "@/components/heart-toggle";
 import ImagePlaceholder from "@/components/image-placeholder";
-import { type FeedListing, formatFeedPrice, formatFeedStats } from "@/lib/premier-feed";
+import { type FeedListing, formatFeedPrice, formatFeedStats, listingCourtesy } from "@/lib/premier-feed";
 
 export default function FeedListingCard({
   listing,
@@ -11,6 +11,7 @@ export default function FeedListingCard({
   tone?: "light" | "dark";
 }) {
   const dark = tone === "dark";
+  const courtesy = listingCourtesy(listing);
   return (
     <div className="relative">
     <Link href={`/buy/${listing.id}`} className="group flex flex-col">
@@ -41,6 +42,9 @@ export default function FeedListingCard({
           <p className={`text-xs ${dark ? "text-white/60" : "text-navy/60"}`}>{formatFeedStats(listing)}</p>
           <p className={`text-sm font-semibold ${dark ? "text-white" : "text-navy"}`}>{formatFeedPrice(listing.price)}</p>
         </div>
+        {courtesy && (
+          <p className={`mt-1 text-[10px] ${dark ? "text-white/50" : "text-navy/50"}`}>{courtesy}</p>
+        )}
       </div>
     </Link>
     <HeartToggle id={listing.id} className="absolute right-3 top-3" />

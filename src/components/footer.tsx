@@ -44,6 +44,8 @@ function Brokerage({ className = "" }: { className?: string }) {
       />
       <p className="mt-2 text-xs text-ink-muted">
         Premier Agency Real Estate &middot; CalDRE# 02240990
+        <br />
+        900 Lane Ave, Chula Vista, CA 91914
       </p>
     </div>
   );
@@ -132,7 +134,7 @@ export default function Footer({ contact }: { contact: ContactSettings }) {
         )}
 
         <div className="mt-5 space-y-1 text-xs text-ink-muted">
-          <p>{contact.dre_number}</p>
+          <p>Mark Scott, {contact.dre_number}</p>
           <p>
             &copy; {new Date().getFullYear()} Mark Scott Real Estate
           </p>
@@ -236,8 +238,8 @@ export default function Footer({ contact }: { contact: ContactSettings }) {
             </span>
           </p>
           <p>
-            &copy; {new Date().getFullYear()} Mark Scott Real Estate &middot;{" "}
-            {contact.dre_number} &middot; All rights reserved.
+            &copy; {new Date().getFullYear()} Mark Scott Real Estate &middot; Mark
+            Scott, {contact.dre_number} &middot; All rights reserved.
           </p>
         </div>
       </div>

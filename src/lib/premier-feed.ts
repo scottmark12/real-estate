@@ -11,11 +11,23 @@ const REVALIDATE = 300;
 const SALE_PRICE_FLOOR = 100_000;
 
 export const BROKERAGE_CREDIT =
-  "Listing data provided through Premier Agency Real Estate (CalDRE# 02240990) from the MLS. Information deemed reliable but not guaranteed. Buyer to verify all information.";
+  `Listing data provided through Premier Agency Real Estate (CalDRE# 02240990), 900 Lane Ave, Chula Vista, CA 91914. This information is deemed reliable but not guaranteed. It is provided exclusively for consumers' personal, non commercial use, may not be used for any purpose other than to identify prospective properties consumers may be interested in purchasing, and may not be redistributed or copied. Buyer to verify all information. Compilation \u00a9 ${new Date().getFullYear()} by the MLS.`;
+
+// Who has the home listed. IDX rules want the listing firm shown on every
+// listing. Premier's public feed does not send these fields yet; once it (or
+// Mark's own IDX feed) does, the credit shows up automatically.
+export function listingCourtesy(l: FeedListing): string | null {
+  const office = l.list_office_name?.trim();
+  if (!office) return null;
+  const agent = l.list_agent_name?.trim();
+  return `Listing courtesy of ${agent ? `${agent}, ` : ""}${office}`;
+}
 
 export type FeedListing = {
   id: string;
   listing_id?: string;
+  list_office_name?: string | null;
+  list_agent_name?: string | null;
   address: string;
   city: string;
   state: string;

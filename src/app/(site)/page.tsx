@@ -9,7 +9,7 @@ import type { Article, Listing } from "@/lib/types";
 import { LISTINGS_PAUSED } from "@/lib/listings-paused";
 import FeedListingCard from "@/components/feed-listing-card";
 import MarketChart from "@/components/market-chart";
-import { type FeedListing, searchListings } from "@/lib/premier-feed";
+import { BROKERAGE_CREDIT, type FeedListing, searchListings } from "@/lib/premier-feed";
 import { getFeaturedListings } from "@/lib/featured-listings";
 import { DEFAULT_MARKET_CHART, getSetting } from "@/lib/settings";
 import type { MarketChartSettings } from "@/lib/types";
@@ -170,6 +170,9 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+          <p className="mx-auto mt-8 max-w-[1500px] text-xs leading-relaxed text-navy/50">
+            {BROKERAGE_CREDIT}
+          </p>
         </section>
       )}
 

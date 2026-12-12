@@ -9,6 +9,7 @@ import {
   formatFeedPrice,
   formatFeedStats,
   getListing,
+  listingCourtesy,
   listingImages,
 } from "@/lib/premier-feed";
 import { JsonLd, SITE_URL, breadcrumbLd } from "@/lib/site";
@@ -163,6 +164,9 @@ export default async function FeedListingPage({ params }: PageProps<"/buy/[id]">
             {formatFeedPrice(l.price)}
           </p>
           <p className="mt-1 text-sm text-navy/60">{formatFeedStats(l)}</p>
+          {listingCourtesy(l) && (
+            <p className="mt-2 text-xs text-navy/50">{listingCourtesy(l)}</p>
+          )}
           <TourRequestForm address={fullAddress} />
           <a
             href={mapHref}
