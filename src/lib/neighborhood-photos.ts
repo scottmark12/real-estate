@@ -29,7 +29,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "coronado": { src: "https://images.unsplash.com/photo-1671683886944-6478e6c84cbc", by: "Ana Lanza", user: "anitalanza", id: "aroQQ_iz0Jg" },
   "imperial-beach": { src: "https://images.unsplash.com/photo-1645217923596-f4d31dd0f548", by: "Trevor Gerzen", user: "tgerz", id: "ZLbQjFrR4MM" },
   "escondido": { src: "/images/neighborhoods/escondido.jpg", by: "Mark Scott", user: "", id: "" },
-  "julian": { src: "https://images.unsplash.com/photo-1585248991867-541c4a76cedb", by: "Aubrey Odom", user: "octoberroses", id: "ukTcfBSGxHo" },
+  "julian": { src: "/images/neighborhoods/julian.jpg", by: "Mark Scott", user: "", id: "" }, // Main Street, Julian Market & Deli and Miner's Diner
   "del-mar": { src: "/images/neighborhoods/del-mar.jpg", by: "Mark Scott", user: "", id: "" },
   "carmel-valley": { src: "/images/neighborhoods/carmel-valley.jpg", by: "Mark Scott", user: "", id: "" }, // Unsplash photo, color graded to match Mark's shots
   "south-park": { src: "/images/neighborhoods/south-park.jpg", by: "Mark Scott", user: "", id: "" },
@@ -40,7 +40,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "bonita": { src: "https://images.unsplash.com/photo-1641353190354-a1d4c14df4da", by: "Alyssa Best", user: "alyssa_best", id: "4e7h5Fsjh8w", placeholder: true },
   "alpine": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "lakeside": { src: "/images/neighborhoods/lakeside.jpg", by: "Christopher-Lorenzo C", user: "remarketable", id: "bGT7xhWoIus", placeholder: true }, // Mission Trails backcountry, graded to the site blue; stand in until we have a Lakeside shot
-  "ramona": { src: "https://images.unsplash.com/photo-1602823997374-044b25c1577f", by: "Christopher-Lorenzo C", user: "remarketable", id: "rfp8zp98ahs" }, // Cedar Creek Falls trail, near Ramona
+  "ramona": { src: "/images/neighborhoods/ramona.jpg", by: "Mark Scott", user: "", id: "" }, // the Ramona arch on Main Street
   "santee": { src: "/images/neighborhoods/santee.jpg", by: "Christopher-Lorenzo C", user: "remarketable", id: "rACz5LIXF8g" }, // Mission Trails peaks on Santee's edge, graded to the site blue
   "el-cajon": { src: "/images/neighborhoods/el-cajon.jpg", by: "Carolina Ramirez", user: "carolina_25", id: "b9FO_nrEFOM" }, // El Cajon valley, graded to the site blue
   "la-mesa": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
