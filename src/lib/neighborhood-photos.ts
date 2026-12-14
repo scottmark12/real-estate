@@ -80,3 +80,9 @@ export function photoCredit(p: NeighborhoodPhoto) {
     unsplash: "https://unsplash.com/?utm_source=markscott&utm_medium=referral",
   };
 }
+
+// True when the town's cover is one of Mark's own photos (not stock or a stand in).
+export function hasOwnPhoto(slug: string) {
+  const p = NEIGHBORHOOD_PHOTOS[slug];
+  return !!p && p.by === "Mark Scott" && !p.placeholder;
+}

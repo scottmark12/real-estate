@@ -5,6 +5,7 @@ import NeighborhoodSearch, { type SearchItem } from "@/components/neighborhood-s
 import { NEIGHBORHOOD_FEED } from "@/lib/neighborhood-feed";
 import NeighborhoodCard from "@/components/neighborhood-card";
 import { NEIGHBORHOODS, REGIONS } from "@/lib/neighborhoods";
+import { hasOwnPhoto } from "@/lib/neighborhood-photos";
 
 export const metadata: Metadata = {
   title: { absolute: "San Diego Neighborhood Guide | Mark Scott Real Estate" },
@@ -89,7 +90,10 @@ export default function NeighborhoodsPage() {
         <section key={region} id={regionId(region)} className="scroll-mt-24 pt-14">
           <h2 className="eyebrow text-navy">{region}</h2>
           <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {NEIGHBORHOODS.filter((n) => n.region === region).map((n) => (
+            {NEIGHBORHOODS.filter((n) => n.region === region)
+              // towns with Mark's own photos lead each region
+              .sort((a, b) => Number(hasOwnPhoto(b.slug)) - Number(hasOwnPhoto(a.slug)))
+              .map((n) => (
               <NeighborhoodCard key={n.slug} n={n} />
             ))}
           </div>

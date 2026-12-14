@@ -132,7 +132,8 @@ async function getHomeListings(): Promise<{ featured: boolean; listings: FeedLis
   return { featured: false, listings: result?.listings.slice(0, 4) ?? [] };
 }
 
-const HOME_NEIGHBORHOODS = ["encinitas", "la-jolla", "north-park", "coronado"]
+// Towns with Mark's own photos: two coast, two farm towns
+const HOME_NEIGHBORHOODS = ["encinitas", "carlsbad", "julian", "ramona"]
   .map((slug) => NEIGHBORHOODS.find((n) => n.slug === slug))
   .filter((n) => n != null);
 
