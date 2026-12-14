@@ -44,7 +44,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "santee": { src: "/images/neighborhoods/santee.jpg", by: "Christopher-Lorenzo C", user: "remarketable", id: "rACz5LIXF8g" }, // Mission Trails peaks on Santee's edge, graded to the site blue
   "el-cajon": { src: "/images/neighborhoods/el-cajon.jpg", by: "Carolina Ramirez", user: "carolina_25", id: "b9FO_nrEFOM" }, // El Cajon valley, graded to the site blue
   "la-mesa": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
-  "fallbrook": { src: "/images/neighborhoods/fallbrook.jpg", by: "Mark Scott", user: "", id: "" }, // vineyard and barn in the Fallbrook hills
+  "fallbrook": { src: "/images/neighborhoods/fallbrook.jpg", by: "Mark Scott", user: "", id: "" }, // vineyards and avocado hills
   "valley-center": { src: "/images/neighborhoods/valley-center.jpg", by: "Mark Scott", user: "", id: "" },
   "san-marcos": { src: "/images/neighborhoods/san-marcos.jpg", by: "Mark Scott", user: "", id: "" },
   "vista": { src: "/images/neighborhoods/vista.jpg", by: "Mark Scott", user: "", id: "" },
