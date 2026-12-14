@@ -40,7 +40,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "bonita": { src: "https://images.unsplash.com/photo-1641353190354-a1d4c14df4da", by: "Alyssa Best", user: "alyssa_best", id: "4e7h5Fsjh8w", placeholder: true },
   "alpine": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "lakeside": { src: "/images/neighborhoods/lakeside.jpg", by: "Christopher-Lorenzo C", user: "remarketable", id: "bGT7xhWoIus", placeholder: true }, // Mission Trails backcountry, graded to the site blue; stand in until we have a Lakeside shot
-  "ramona": { src: "/images/neighborhoods/ramona.jpg", by: "Mark Scott", user: "", id: "" }, // the Ramona arch on Main Street
+  "ramona": { src: "/images/neighborhoods/ramona.jpg", by: "Mark Scott", user: "", id: "" }, // cattle grazing on a Ramona ranch
   "santee": { src: "/images/neighborhoods/santee.jpg", by: "Christopher-Lorenzo C", user: "remarketable", id: "rACz5LIXF8g" }, // Mission Trails peaks on Santee's edge, graded to the site blue
   "el-cajon": { src: "/images/neighborhoods/el-cajon.jpg", by: "Carolina Ramirez", user: "carolina_25", id: "b9FO_nrEFOM" }, // El Cajon valley, graded to the site blue
   "la-mesa": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
