@@ -58,7 +58,6 @@ export const NEIGHBORHOOD_FEED: Record<string, FeedArea> = {
   "kearny-mesa": { zip: "92111", q: "Kearny Mesa" },
   tierrasanta: { zip: "92124" },
   "mira-mesa": { zip: "92126" },
-  "sorrento-valley": { zip: "92121" },
   "national-city": CITY("National City"),
   "otay-ranch": { city: "Chula Vista", q: "Otay Ranch" },
 };

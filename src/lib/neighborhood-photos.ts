@@ -62,7 +62,6 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "kearny-mesa": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "tierrasanta": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "mira-mesa": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
-  "sorrento-valley": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "national-city": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "otay-ranch": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
 };

@@ -381,13 +381,6 @@ export const NEIGHBORHOOD_DETAILS: Record<string, NeighborhoodDetails> = {
     headsUp: "MCAS Miramar is next door, so jets and helicopters are part of daily life, and some streets are louder than others. Most homes are 40 or more years old.",
     thinkTwice: "You need quiet skies or want a beach town feel.",
   },
-  "sorrento-valley": {
-    schools: "Torrey Hills is in Del Mar Union for kindergarten to 6th grade and San Dieguito Union for middle and high school (Torrey Pines High). Other pockets are in San Diego Unified, so confirm by address.",
-    gettingAround: "A car for most things. The Sorrento Valley Coaster station is close, and the 5 and 805 meet here. Without traffic it's about 10 minutes to the Del Mar and Torrey Pines beaches and 20 to downtown.",
-    fees: "Mello Roos taxes and HOA dues are common on the newer homes, so ask for both before you write an offer.",
-    headsUp: "The 5 and 805 merge backs up at rush hour, and homes near the business parks see weekday traffic. Canyon edge homes can sit in fire hazard zones.",
-    thinkTwice: "You want an older neighborhood with a walkable town center.",
-  },
   "national-city": {
     schools: "National School District for kindergarten to 6th grade, then Sweetwater Union for middle and high school. Schools are assigned by address, so confirm with the district.",
     gettingAround: "The Blue Line trolley runs through town to downtown, and the 5 and 805 are close. Without traffic it's about 10 minutes to downtown and Coronado and 15 to the airport.",

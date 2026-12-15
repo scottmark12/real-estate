@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Neighborhood pages that were taken off the site send visitors to the closest one still on it.
+  async redirects() {
+    return [
+      { source: "/neighborhoods/sorrento-valley", destination: "/neighborhoods/carmel-valley", permanent: true },
+      { source: "/neighborhoods/torrey-hills", destination: "/neighborhoods/carmel-valley", permanent: true },
+    ];
+  },
   images: {
     // AVIF first (about half the size of WebP), cached for a month at the edge.
     formats: ["image/avif", "image/webp"],
