@@ -248,6 +248,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     about: [
       "Carmel Valley is a planned community in the City of San Diego, with newer homes, lots of parks and One Paseo for shopping and dining. Torrey Pines and the Del Mar beaches are a short drive.",
       "It's one of the closest places to live for the Sorrento Valley and UTC job centers.",
+      "Torrey Hills sits just south, between Carmel Valley and Sorrento Valley, in the same 92130 zip code. It's mostly townhomes and single family houses built in the late 1990s and 2000s, with the same Del Mar Union and San Dieguito schools, and it's about as close as you can live to the Sorrento Valley jobs and Coaster station.",
       "Weekends here mean a hike at Torrey Pines State Reserve or out through Los Peñasquitos Canyon, games at Carmel Valley Community Park, and errands and dinner at One Paseo or Del Mar Highlands Town Center. The Del Mar Fairgrounds is a few minutes west.",
     ],
     highlights: ["One Paseo and Del Mar Highlands", "Torrey Pines Reserve and the Del Mar beaches", "Los Peñasquitos Canyon trails", "Torrey Pines High and Canyon Crest Academy"],
