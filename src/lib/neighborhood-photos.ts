@@ -23,9 +23,9 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "mission-beach": { src: "https://images.unsplash.com/photo-1630375604571-4e370942fa65", by: "Sean Mullowney", user: "sean_mullowney", id: "3BgUBmDKwiI" },
   "ocean-beach": { src: "/images/neighborhoods/ocean-beach-sunset-cliffs.jpg", by: "Jared Murray", user: "jaredmurray", id: "yPoAvYdiWiM" }, // Sunset Cliffs, at the south end of OB
   "point-loma": { src: "/images/neighborhoods/point-loma-lighthouse.jpg", by: "Carlos Gonzalez", user: "karurosux", id: "dGG65IPH5g0" }, // Old Point Loma Lighthouse, brightened
-  "little-italy": { src: "https://images.unsplash.com/photo-1628237834470-795cf1ec58c7", by: "Kara Peak", user: "karapeakdesign", id: "uQLA85riEJA" },
+  "little-italy": { src: "/images/neighborhoods/little-italy.jpg", by: "Mark Scott", user: "", id: "" }, // the Little Italy sign on India St
   "north-park": { src: "/images/neighborhoods/north-park.jpg", by: "Mark Scott", user: "", id: "" },
-  "hillcrest": { src: "https://images.unsplash.com/photo-1574731947907-b6cb422cbbbd", by: "Taylor Rooney", user: "rooney", id: "4LbH5G4RZ4Q" },
+  "hillcrest": { src: "/images/neighborhoods/hillcrest.jpg", by: "Mark Scott", user: "", id: "" }, // the Hillcrest sign on University Ave
   "coronado": { src: "https://images.unsplash.com/photo-1671683886944-6478e6c84cbc", by: "Ana Lanza", user: "anitalanza", id: "aroQQ_iz0Jg" },
   "imperial-beach": { src: "https://images.unsplash.com/photo-1645217923596-f4d31dd0f548", by: "Trevor Gerzen", user: "tgerz", id: "ZLbQjFrR4MM" },
   "escondido": { src: "/images/neighborhoods/escondido.jpg", by: "Mark Scott", user: "", id: "" },
@@ -53,8 +53,8 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "poway": { src: "/images/neighborhoods/poway.jpg", by: "Mark Scott", user: "", id: "" },
   "rancho-santa-fe": { src: "/images/neighborhoods/rancho-santa-fe.jpg", by: "Mark Scott", user: "", id: "" },
   "olivenhain": { src: "/images/neighborhoods/olivenhain.jpg", by: "Mark Scott", user: "", id: "" },
-  "downtown": { src: "https://images.unsplash.com/photo-1777239297872-4272c41cfc6d", by: "Jason Zeis", user: "zeis", id: "mQlA8PdRsGg" }, // downtown skyline
-  "golden-hill": { src: "https://images.unsplash.com/photo-1605140323076-5b4ac968e1cf", by: "Leslie Yu", user: "hey_yu2", id: "grdhVh8pCtg", placeholder: true },
+  "downtown": { src: "/images/neighborhoods/downtown.jpg", by: "Mark Scott", user: "", id: "" }, // downtown skyline from the bay
+  "golden-hill": { src: "/images/neighborhoods/golden-hill.jpg", by: "Mark Scott", user: "", id: "" }, // hillside homes looking toward downtown
   "university-city": { src: "https://images.unsplash.com/photo-1658624251209-9f2ceb189a56", by: "Cathy Poland", user: "cathypoland", id: "D84nx8Ukce8", placeholder: true },
   "clairemont": { src: "https://images.unsplash.com/photo-1614649791027-5bf204199f4d", by: "Cory Bjork", user: "corybjork", id: "c3mDifd49y8", placeholder: true },
   "scripps-ranch": { src: "https://images.unsplash.com/photo-1637073418586-0bfb61f55c94", by: "Dan Porcupile", user: "danhkd25", id: "2fb-UoKaY3U", placeholder: true },
