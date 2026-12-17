@@ -8,11 +8,11 @@ const nextConfig: NextConfig = {
       // sdcoastal.co. Temporary (307), so deleting these two entries undoes it.
       // The admin, API and daily jobs, unsubscribe links, article previews and
       // image files (used in emails already sent) keep running here.
-      { source: "/", destination: "https://www.sdcoastal.co/", permanent: false },
+      { source: "/", destination: "https://sdcoastal.co/", permanent: false },
       {
         source:
           "/:path((?!api/|admin(?:/|$)|_next/|images/|email/|alerts/unsubscribe|insights/preview/|[^/]+\\.[a-z0-9]+$).+)",
-        destination: "https://www.sdcoastal.co/:path",
+        destination: "https://sdcoastal.co/:path",
         permanent: false,
       },
       { source: "/neighborhoods/sorrento-valley", destination: "/neighborhoods/carmel-valley", permanent: true },
