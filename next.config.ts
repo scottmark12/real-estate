@@ -4,6 +4,17 @@ const nextConfig: NextConfig = {
   // Neighborhood pages that were taken off the site send visitors to the closest one still on it.
   async redirects() {
     return [
+      // markscott.co is paused: every public page goes to the same page on
+      // sdcoastal.co. Temporary (307), so deleting these two entries undoes it.
+      // The admin, API and daily jobs, unsubscribe links, article previews and
+      // image files (used in emails already sent) keep running here.
+      { source: "/", destination: "https://www.sdcoastal.co/", permanent: false },
+      {
+        source:
+          "/:path((?!api/|admin(?:/|$)|_next/|images/|email/|alerts/unsubscribe|insights/preview/|[^/]+\\.[a-z0-9]+$).+)",
+        destination: "https://www.sdcoastal.co/:path",
+        permanent: false,
+      },
       { source: "/neighborhoods/sorrento-valley", destination: "/neighborhoods/carmel-valley", permanent: true },
       { source: "/neighborhoods/torrey-hills", destination: "/neighborhoods/carmel-valley", permanent: true },
     ];
