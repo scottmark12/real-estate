@@ -27,7 +27,7 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "north-park": { src: "/images/neighborhoods/north-park.jpg", by: "Mark Scott", user: "", id: "" },
   "hillcrest": { src: "/images/neighborhoods/hillcrest.jpg", by: "Mark Scott", user: "", id: "" }, // the Hillcrest sign on University Ave
   "coronado": { src: "https://images.unsplash.com/photo-1671683886944-6478e6c84cbc", by: "Ana Lanza", user: "anitalanza", id: "aroQQ_iz0Jg" },
-  "imperial-beach": { src: "https://images.unsplash.com/photo-1645217923596-f4d31dd0f548", by: "Trevor Gerzen", user: "tgerz", id: "ZLbQjFrR4MM" },
+  "imperial-beach": { src: "/images/neighborhoods/imperial-beach.jpg", by: "Mark Scott", user: "", id: "" }, // the Imperial Beach pier
   "escondido": { src: "/images/neighborhoods/escondido.jpg", by: "Mark Scott", user: "", id: "" },
   "julian": { src: "/images/neighborhoods/julian.jpg", by: "Mark Scott", user: "", id: "" }, // Main Street, Julian Market & Deli and Miner's Diner
   "del-mar": { src: "/images/neighborhoods/del-mar.jpg", by: "Mark Scott", user: "", id: "" },
@@ -35,9 +35,9 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "south-park": { src: "/images/neighborhoods/south-park.jpg", by: "Mark Scott", user: "", id: "" },
   "kensington": { src: "https://images.unsplash.com/photo-1707078515416-d86759251d21", by: "Caroline Ross", user: "caroline_ross", id: "--bULIJx9ec", placeholder: true },
   "mission-hills": { src: "https://images.unsplash.com/photo-1707078515416-d86759251d21", by: "Caroline Ross", user: "caroline_ross", id: "--bULIJx9ec", placeholder: true },
-  "chula-vista": { src: "https://images.unsplash.com/photo-1641353190354-a1d4c14df4da", by: "Alyssa Best", user: "alyssa_best", id: "4e7h5Fsjh8w", placeholder: true },
-  "eastlake": { src: "https://images.unsplash.com/photo-1641353190354-a1d4c14df4da", by: "Alyssa Best", user: "alyssa_best", id: "4e7h5Fsjh8w", placeholder: true },
-  "bonita": { src: "https://images.unsplash.com/photo-1641353190354-a1d4c14df4da", by: "Alyssa Best", user: "alyssa_best", id: "4e7h5Fsjh8w", placeholder: true },
+  "chula-vista": { src: "/images/neighborhoods/chula-vista.jpg", by: "Mark Scott", user: "", id: "" }, // the Third Avenue arch downtown
+  "eastlake": { src: "/images/neighborhoods/eastlake.jpg", by: "Mark Scott", user: "", id: "" }, // the lake at Eastlake
+  "bonita": { src: "/images/neighborhoods/bonita.jpg", by: "Mark Scott", user: "", id: "" }, // palms along Bonita Rd by the library and museum
   "alpine": { src: "https://images.unsplash.com/photo-1618942239192-9a77c29dd8f8", by: "israel palacio", user: "othentikisra", id: "IZOiAJ6zFG8", placeholder: true },
   "lakeside": { src: "/images/neighborhoods/lakeside.jpg", by: "Christopher-Lorenzo C", user: "remarketable", id: "bGT7xhWoIus", placeholder: true }, // Mission Trails backcountry, graded to the site blue; stand in until we have a Lakeside shot
   "ramona": { src: "/images/neighborhoods/ramona.jpg", by: "Mark Scott", user: "", id: "" }, // cattle grazing on a Ramona ranch
@@ -62,8 +62,8 @@ export const NEIGHBORHOOD_PHOTOS: Record<string, NeighborhoodPhoto> = {
   "kearny-mesa": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "tierrasanta": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
   "mira-mesa": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
-  "national-city": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
-  "otay-ranch": { src: "/images/neighborhoods-hero.jpg", by: "Mark Scott", user: "", id: "", placeholder: true }, // stand in until we have a photo of the place
+  "national-city": { src: "/images/neighborhoods/national-city.jpg", by: "Mark Scott", user: "", id: "" }, // Highland Ave
+  "otay-ranch": { src: "/images/neighborhoods/otay-ranch.jpg", by: "Mark Scott", user: "", id: "" }, // Otay Ranch homes under San Miguel Mountain
 };
 
 export function photoUrl(p: NeighborhoodPhoto, width = 1200) {
